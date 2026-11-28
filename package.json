@@ -1,0 +1,45 @@
+{
+  "name": "247meetings-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-react-ssg build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "build:spa": "vite build",
+    "postinstall": "node scripts/patch-vite-react-ssg.mjs",
+    "prebuild": "node scripts/patch-vite-react-ssg.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.80.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "recharts": "^2.15.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@mdx-js/rollup": "^3.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6",
+    "vite-react-ssg": "^0.9.2"
+  }
+}

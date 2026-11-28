@@ -1,0 +1,346 @@
+---
+slug: cold-email-playbook
+---
+
+Cold email still works. What has changed is how little room it leaves for mistakes. Inbox providers are stricter, buyers are busier, and a careless campaign can damage the domain your whole company sends from.
+
+This playbook covers the whole process, in the order you will need it: getting your domain ready, choosing who to write to, building a clean list, writing the first email, following up, handling replies, booking the meeting, staying compliant and measuring what matters. It is written for founders, sales teams and agencies who want meetings, not just sends.
+
+<KeyTakeaways items={[
+  'Protect your domain first: authentication, gradual ramp-up and low complaint rates come before volume.',
+  'Write to one persona at a time, about one problem, with one small ask.',
+  'Most meetings come from follow-ups and fast, human replies, not from the first email.',
+  'Measure replies and meetings booked. Treat open rates as a rough hint at best.',
+]} />
+
+## Get your domain ready before you send
+
+Everything else in this playbook depends on your emails reaching the inbox. That starts with your domain and mailboxes, long before you write a word.
+
+### Authenticate your domain
+
+Three DNS records tell inbox providers that you are allowed to send from your domain:
+
+- **SPF** lists the servers allowed to send email for your domain.
+- **DKIM** adds a cryptographic signature that proves the email was not altered and really came from you.
+- **DMARC** tells receiving servers what to do when SPF or DKIM checks fail, and where to send reports.
+
+Since 2024, Gmail and Yahoo require senders to authenticate their email, and bulk senders must have SPF, DKIM and DMARC in place. Even if you send far less than the bulk threshold, setting all three up correctly is the single most important thing you can do for deliverability.
+
+<Tip title="Check your records">
+Before your first campaign, confirm that SPF, DKIM and DMARC all exist and pass for every domain you send from. If you use a custom tracking domain, check its CNAME too.
+</Tip>
+
+### Send from real mailboxes on your domain
+
+Send from real people's mailboxes on your company domain, through your normal email provider. Replies then land in the same thread your team can see, and leads are talking to an actual person at your company.
+
+Some teams send cold email from a separate, similar-looking domain so that problems do not affect their main domain. That is a legitimate choice, but it is not a licence to be careless: the same rules on authentication, volume and complaints apply.
+
+### Ramp up gradually
+
+A brand-new mailbox that suddenly sends hundreds of emails a day looks exactly like spam. Start each mailbox at a small daily volume and raise it gradually over several weeks. Keep a daily cap for every mailbox, even once it is fully ramped, and spread sending across mailboxes rather than pushing one hard.
+
+### Watch bounces and complaints
+
+Two numbers tell you when something is going wrong:
+
+- **Bounce rate**: the share of emails that could not be delivered. A rising bounce rate usually means a bad list.
+- **Complaint rate**: the share of recipients who mark your email as spam. Google’s guidance for senders is to keep it below 0.1% and never let it reach 0.3%.
+
+Decide on limits before you start, and stop sending the moment you cross them. It is far cheaper to pause a campaign for a day than to rebuild a domain's reputation for a month.
+
+## Decide exactly who you are writing to
+
+Good cold email is specific. You cannot be specific if you are writing to "B2B companies" or "decision makers".
+
+### Start with an ideal customer profile
+
+An ideal customer profile (ICP) describes the companies most likely to buy and succeed with your product. Use what you already know from your best customers:
+
+- Industry and sub-segment
+- Company size, by headcount or revenue
+- Region and language
+- Signals that suggest a need, such as hiring for a certain role, a recent funding round or a new regulation
+
+### Then write personas
+
+Inside each company, different people care about different things. A persona describes one role:
+
+- **Their core pain**: the problem that keeps coming up in their week
+- **The tone that works**: direct and numbers-first, or warm and practical
+- **What to lead with**: the one benefit most likely to matter to them
+- **Topics to avoid**: claims you cannot make, competitors you do not mention, sensitive subjects
+
+Write your emails for one persona at a time. A Head of Finance and a Head of Customer Success at the same company should get completely different emails.
+
+<InlineCta title="Let Nova write from your personas" text="Describe your company, products and personas once. Nova writes every email from them, and you choose how much to review." />
+
+## Build a clean list
+
+A bad list causes bounces, bounces damage your reputation, and a damaged reputation sends your good emails to spam. List quality is a deliverability problem, not just a targeting one.
+
+### Verify before you send
+
+Whatever the source of your list, verify it before the first email:
+
+- Remove addresses with invalid formats.
+- Check that the remaining addresses are deliverable.
+- Remove duplicates and role addresses you do not want to email, such as generic info@ inboxes.
+
+### Respect your suppression list
+
+Keep one suppression list for your whole organisation and apply it to every import and every campaign. It should include:
+
+- Everyone who has asked not to be contacted, whether they clicked unsubscribe or replied "remove me"
+- Addresses that hard-bounced
+- Whole domains you should never email, such as existing customers or competitors
+
+### Keep lists fresh
+
+People change jobs and companies change hands. An old list will bounce more than a new one. If you are reusing contacts from months ago, verify them again first.
+
+## Write a first email people want to answer
+
+The first email has one job: to start a conversation. It is not there to close a deal or explain your whole product.
+
+### A simple structure
+
+Most effective cold emails follow the same shape:
+
+1. **Relevance**: show you understand their situation in one sentence.
+2. **Problem**: name the specific problem you solve for people like them.
+3. **Proof or approach**: one line on how you solve it, kept concrete.
+4. **A small ask**: a short call, a quick question or permission to send more.
+
+<EmailExample subject="Month-end close at a 200-person fintech" from="Sam at Ledgerline" to="Dana R., Head of Finance">
+
+Hi Dana,
+
+Most finance teams your size still chase approvals by email in the last week of the month. Ledgerline puts every sign-off in one queue with a full audit trail, so the close finishes days earlier.
+
+Worth a 20-minute look next week?
+
+Sam
+
+</EmailExample>
+
+### Keep it short and plain
+
+- **Length**: aim for a few short sentences that fit on a phone screen without scrolling.
+- **Format**: plain text, written the way a person writes. No heavy formatting, images or attachments.
+- **Links**: avoid links in the first email where you can. They add little and can hurt deliverability.
+- **Tone**: specific and calm. Words like "revolutionary" and "game-changing" make you sound like every other cold email.
+
+### Subject lines
+
+The best subject lines are short, specific and look like an internal email: "Month-end close at a 200-person fintech" rather than "Quick question!!" Avoid anything that would feel misleading if the reader opened it, and never pretend the email is a reply when it is not.
+
+### Personalise what matters
+
+Personalisation is not a first-name variable. It is writing about the reader's real situation: their role, their company's stage, a problem their industry has right now. One relevant sentence beats three generic compliments about their LinkedIn post.
+
+## Follow up, in the same thread
+
+Many replies come from follow-ups, not the first email. People are busy; a polite second or third email often arrives at a better moment.
+
+### How many, and how often
+
+A common pattern is two to four follow-ups spread over two to three weeks, with the gaps getting longer each time. There is no magic number. What matters is that each follow-up is useful on its own and that you stop when someone replies.
+
+### Make every follow-up earn its place
+
+Do not just "bump this to the top of your inbox". Each step should add something:
+
+- A different angle on the same problem
+- A short example of how a similar company handled it
+- A simpler ask than last time
+- A polite close: "If this is not a priority, I will leave it here."
+
+### Thread and timing
+
+Send follow-ups in the same thread with the same subject, so the reader sees one conversation rather than a series of separate emails. Send during the reader's working hours, in their own time zone, on weekdays.
+
+<Tip title="Stop on reply, always">
+The fastest way to annoy someone is to send them "just following up" after they already replied. Every follow-up must stop the moment any reply arrives, including an out-of-office.
+</Tip>
+
+## Handle every reply properly
+
+A reply is the point of the whole exercise, yet it is where many teams lose the most. Warm replies wait in shared inboxes, out-of-office messages trigger awkward follow-ups and opt-outs get missed.
+
+### Sort replies by what they mean
+
+Most replies fall into a small number of types, and each type needs a different action:
+
+- **Interested**: answer quickly and offer specific times to meet.
+- **Objection**: answer the concern honestly and briefly, within what you can promise.
+- **Not now**: thank them and come back at the time they suggested.
+- **Out of office**: pause, and resume after their return date.
+- **Opt-out**: remove them immediately and permanently.
+- **Legal threat**: stop and hand it to a person; never send an automatic reply.
+- **Call me**: hand it to a rep who can pick up the phone.
+- **Forwarded**: continue the conversation with the new contact, politely.
+- **Bounce**: suppress the address and check your list quality.
+
+### Speed matters for interested replies
+
+Someone who replies "this looks interesting" is at the warmest point they will ever be. A same-day answer with specific times keeps that momentum. A reply two days later often meets a cooler, busier reader.
+
+### Know when a person must step in
+
+Some replies should never get an automatic answer: legal complaints, requests for a phone call, pricing questions outside your normal terms and anything that needs judgement. Make sure those always reach a person, with the whole thread attached.
+
+## Book the meeting without the back-and-forth
+
+The moment someone says yes, scheduling can quietly kill the deal. Five emails to agree on a time give a busy person five chances to drift away.
+
+### Offer specific times
+
+Instead of "when works for you?", offer two or three specific slots from your real calendar, in the reader's time zone. Answering "Tuesday at 10 works" takes seconds.
+
+<EmailExample subject="Re: Month-end close at a 200-person fintech" from="Sam at Ledgerline" to="Dana R.">
+
+Happy to, Dana. These times work for me next week (your time zone): Tuesday 10:00, Wednesday 14:30 or Thursday 11:00.
+
+Pick one and I will send an invite with a video link.
+
+</EmailExample>
+
+### Confirm, remind and recover
+
+- Send a calendar invite straight away, with a video link included.
+- Send a reminder the day before and again shortly before the call.
+- If someone misses the meeting, follow up the same day without blame and offer new times. A no-show is rarely a no.
+
+### Route to the right person
+
+If several people take meetings, decide who gets which ones: in turn, by territory or by account owner. Cap how many meetings each person takes per week so nobody is overloaded and every lead gets a prepared rep.
+
+## Stay compliant
+
+Cold email law differs by country, and this is not legal advice. Still, a few principles apply almost everywhere.
+
+### The basics in most places
+
+- Identify yourself honestly. No misleading sender names or subject lines.
+- Include a clear, working way to opt out, and honour it promptly.
+- Include your company's physical postal address. The US CAN-SPAM Act requires this, along with an opt-out mechanism.
+- Only email people in their professional role about something relevant to that role.
+
+### Europe and the UK
+
+In the EU and UK, data protection and electronic marketing rules apply to cold email. The rules for business-to-business email differ by country, and some countries require prior consent even for B2B messages. Check the rules for the countries your leads are in, keep records of where your data came from, and make opting out easy.
+
+### Bulk sender rules
+
+Gmail and Yahoo's sender requirements ask bulk senders to support one-click unsubscribe through the List-Unsubscribe header and to keep spam complaints low. Including a List-Unsubscribe header is good practice for any sender.
+
+<Note title="Not legal advice">
+This section is general information. Check the rules that apply to you with a legal advisor, especially for regulated industries such as finance and healthcare.
+</Note>
+
+## Measure what matters
+
+It is easy to measure the wrong things in cold email. Open rates in particular have become unreliable: some inboxes load tracking images automatically, others block them.
+
+### The numbers worth watching
+
+- **Reply rate**: the share of contacted leads who replied at all.
+- **Positive reply rate**: the share who replied with interest.
+- **Meetings booked**: the number that matters most.
+- **Bounce and complaint rates**: your early warning system for deliverability.
+
+### Compare campaigns fairly
+
+Run each audience, offer or event as its own campaign so you can compare them. Change one thing at a time, such as the persona, the angle or the follow-up timing, and give each version enough volume to learn from before you judge it.
+
+### Review regularly
+
+Once a week, look at meetings booked per campaign, read a sample of replies and check your deliverability numbers. Cut what is not working, and put more volume behind what is, within your mailbox caps.
+
+## A worked example: one campaign, start to finish
+
+To see how the pieces fit, here is one campaign from start to finish. The company and people are fictional; the steps are the ones in this playbook.
+
+Ledgerline sells approval software to finance teams. It picks one persona, the Head of Finance at fintech companies with 50 to 500 employees, and one problem: the slow, email-driven month-end close.
+
+**Week 0: preparation.** The team confirms that SPF, DKIM and DMARC pass for its sending domain, and that two sales mailboxes have finished ramping up. Each mailbox has a daily cap. Limits are set for bounce and complaint rates, with sending paused automatically if either is crossed. The list of 1,000 contacts is verified, and 60 addresses are removed because they are invalid, undeliverable or already on the suppression list.
+
+**Day 0: first emails.** Each Head of Finance gets a short, plain email about month-end approvals, sent during their working hours and spread across both mailboxes. The ask is a 20-minute look, nothing more.
+
+**Day 3: first follow-up.** People who have not replied get a second email in the same thread. Instead of repeating the pitch, it describes how a similar team shortened their close, in two sentences.
+
+**Days 3 to 8: replies.** Replies start arriving. Interested leads get three specific times from the account executive's calendar the same day. Two people say "next quarter", so they are snoozed and set to be contacted again then. One out-of-office reply pauses that lead until they are back. One person asks to be removed, and is suppressed immediately. One asks for a phone call, and that thread goes straight to a rep.
+
+**Day 7 and Day 12: final follow-ups.** The remaining leads get two more short follow-ups, ending with a polite note that this will be the last email. Anyone who replied at any point received nothing further.
+
+**Day 14: review.** The team looks at replies, positive replies and meetings booked for the campaign, reads a sample of the replies to learn which objections came up, and checks that bounce and complaint rates stayed well within limits. The next campaign tests a different angle for the same persona.
+
+Nothing in this example is unusual. What makes it work is that every step happens on time, every reply gets the right response, and the domain is protected throughout.
+
+## Common mistakes to avoid
+
+Most cold email problems come from a short list of avoidable mistakes.
+
+### Sending too much, too soon
+
+New domains and mailboxes need time. Sending at full volume from day one is the quickest way to land in spam folders. Ramp up gradually and keep daily caps in place permanently.
+
+### Writing to everyone at once
+
+An email that tries to speak to every role at every company speaks to nobody. One persona, one problem and one ask per campaign will outperform a broad message almost every time.
+
+### Talking about yourself
+
+Readers care about their problem, not your company history or feature list. If the first three sentences are about you, rewrite them to be about the reader.
+
+### Following up the same way every time
+
+"Just checking in" adds nothing. Each follow-up should bring a new angle, a short example or a simpler ask. If you have nothing new to say, it is time to stop.
+
+### Ignoring the replies that are not "yes"
+
+"Not now" is a future opportunity. An out-of-office reply is a reminder to pause. An opt-out is a legal and ethical obligation. Treating every non-positive reply as a dead end wastes leads and creates risk.
+
+### Making booking hard
+
+Asking "when works for you?" starts a back-and-forth that loses busy people. Offer specific times from your real calendar, in their time zone, and send a proper invite once they choose.
+
+### Measuring opens instead of meetings
+
+Open rates are distorted by automatic image loading and privacy features. A campaign with a lower open rate and more meetings booked is the better campaign. Judge your work on replies and meetings.
+
+### Overpromising
+
+Guaranteed results, inflated numbers and exaggerated claims erode trust, and in regulated industries they can break rules. Describe what you do plainly and let the conversation do the rest.
+
+## Putting it on autopilot
+
+Everything in this playbook can be done by hand. The trouble is that it rarely gets done consistently. Follow-ups slip when the week gets busy, replies wait, and scheduling eats time that should go to selling.
+
+247Meetings runs this playbook for you. Nova, its AI agent:
+
+- checks your domain setup and ramps each mailbox up gradually, with an auto-brake if bounce or complaint rates cross your limits
+- writes every email from your company profile, products and personas, in each lead's business hours
+- follows up in the same thread and stops the moment someone replies
+- sorts every reply into nine types and takes the right action for each
+- offers real times from your reps' Google Calendars and books the meeting with a Google Meet link and reminders
+- hands legal threats, call requests and pricing questions to a person
+
+You decide how much Nova does alone. Start by approving every email, and move up to full autopilot when you trust the drafts.
+
+### A checklist before your next campaign
+
+1. SPF, DKIM and DMARC pass for every sending domain.
+2. Every mailbox has a daily cap and a ramp-up plan.
+3. Bounce and complaint limits are set, with sending paused automatically if they are crossed.
+4. You have one clear persona and one clear problem for this campaign.
+5. The list is verified and checked against your suppression list.
+6. The first email is short, plain, relevant and ends with one small ask.
+7. Follow-ups are planned, each adds something new, and all stop on reply.
+8. Someone, or something, answers interested replies the same day with specific times.
+9. Legal threats and call requests go to a person.
+10. You know how you will measure meetings booked.
+
+Get these right and cold email becomes what it should be: a steady, respectful way to start conversations with people who have the problem you solve.

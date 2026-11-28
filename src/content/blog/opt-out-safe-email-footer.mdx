@@ -1,0 +1,146 @@
+---
+slug: opt-out-safe-email-footer
+---
+
+The footer is the least exciting part of a cold email and one of the most important. It tells the reader who you are, where your business is, and how to stop hearing from you. Get it wrong and you risk complaints, deliverability problems and, in some countries, breaking the law. Get it right and it quietly protects your domain while making your emails look like they come from a real, accountable company.
+
+This post covers what a cold email footer should contain, how the List-Unsubscribe header and one-click unsubscribe work, how to honour opt-outs, how to deal with people who opt out by replying in plain words, and why a suppression list matters. There is a sample footer you can adapt near the end.
+
+<KeyTakeaways items={[
+  'A good footer names the sender and company, gives a valid postal address and offers a clear way to opt out.',
+  'Add a List-Unsubscribe header with one-click support, so inbox providers can show their own unsubscribe button.',
+  'Treat a plain-words reply like please remove me exactly like a clicked unsubscribe link.',
+  'Keep one suppression list for the whole organisation and check it before every send.',
+]} />
+
+<Note title="Not legal advice">
+This post is general information about common rules and good practice. Email law differs by country and changes over time. Check the rules that apply to your business with a legal advisor.
+</Note>
+
+## What a cold email footer should contain
+
+A cold email footer does not need to be long. It needs to be complete. Three elements matter most.
+
+### 1. Clear identity
+
+The reader should know who sent the email and which company they work for. Usually this is a short signature: the sender's name, role and company. The sender name in the From line should match. A person called Priya S. sending as "Priya S. at Kestrel Labs" and signing as Priya is honest. A generic name, a fake person or a From line that suggests a different organisation is not.
+
+In the US, the CAN-SPAM Act prohibits false or misleading header information, including the From name and the routing information. Honest identity is also simply good practice everywhere else.
+
+### 2. A valid postal address
+
+Include your business's physical postal address. CAN-SPAM requires commercial emails to include a valid physical postal address. The FTC's guidance says this can be a current street address, a post office box registered with the US Postal Service, or a private mailbox registered with a commercial mail receiving agency under Postal Service rules.
+
+Even where the law does not require it, an address helps. It shows the reader that a real business stands behind the email.
+
+### 3. A clear way to opt out
+
+Every cold email should tell the reader how to stop receiving emails, in plain words. This can be a link, an instruction to reply, or both. The key points:
+
+- **Make it visible.** Not hidden in tiny grey text or buried in a paragraph of legal wording.
+- **Make it simple.** One click or one short reply. Do not ask people to log in, fill in a long form or explain why.
+- **Make it work.** Test the link. Make sure replies to the sending mailbox are actually read.
+
+The FTC's CAN-SPAM guidance says that opt-out requests must be honoured within 10 business days, that the opt-out mechanism must keep working for at least 30 days after you send the message, and that you cannot charge a fee or ask for more than an email address and opt-out preferences. You can read the [FTC's CAN-SPAM compliance guide for business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) for the full detail.
+
+### What to leave out
+
+Skip long disclaimers, social icons and images. For cold email, keep the footer to plain text and, at most, one opt-out link.
+
+## The List-Unsubscribe header and one-click unsubscribe
+
+The footer is what the reader sees. The List-Unsubscribe header is what the inbox provider sees. It is a line in the technical headers of the email that tells the provider how the recipient can unsubscribe, either through a web address, an email address, or both.
+
+When a provider recognises this header, it can show its own unsubscribe option near the top of the message. That is good for you: a reader who wants to stop hearing from you can unsubscribe in one click instead of reaching for the spam button.
+
+### One-click unsubscribe
+
+A standard published as RFC 8058 adds one-click support. The sender includes a second header, List-Unsubscribe-Post, with the value List-Unsubscribe=One-Click. The inbox provider can then unsubscribe the recipient with a single request to the web address, without opening a page or asking for confirmation. The standard also expects the message to carry a valid DKIM signature that covers these headers. The full text is published as [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058).
+
+### Why it matters now
+
+Gmail and Yahoo announced sender requirements in 2023 that they began enforcing from February 2024. Among them, bulk senders must support one-click unsubscribe using List-Unsubscribe with RFC 8058, and must honour unsubscribe requests within two days. Google's threshold for bulk senders is around 5,000 or more messages a day to Gmail accounts. Most cold email teams send far less than that, but adding the header is good practice for any sender. It reduces complaints, and complaint rate is one of the strongest signals inbox providers use.
+
+<InlineCta title="Footers and headers handled for you" text="247Meetings adds a List-Unsubscribe header, an unsubscribe link and your postal address to every email, and suppresses opt-outs automatically." />
+
+## Honouring opt-outs
+
+An opt-out mechanism is only as good as what happens after someone uses it. Honouring an opt-out means:
+
+- **Stopping all emails to that person,** not just the current sequence. A lead who unsubscribed from one campaign should not appear in the next.
+- **Acting quickly.** CAN-SPAM allows up to 10 business days, and the Gmail and Yahoo rules ask bulk senders to process unsubscribes within two days. In practice, there is no reason to wait at all. Stop immediately.
+- **Keeping the record.** Do not delete the person from your system so thoroughly that a future import adds them back. You need to remember that they opted out.
+- **Not selling or transferring the address.** CAN-SPAM prohibits selling or transferring the email addresses of people who opted out.
+
+## Opt-out replies in plain words
+
+Many people do not click unsubscribe links in cold emails. They reply. And they rarely use the word "unsubscribe". They write things like:
+
+- "Please remove me from your list."
+- "Not interested, do not contact me again."
+- "Stop emailing me."
+- "Take me off."
+- "Who gave you my address? Remove it."
+
+Every one of these is an opt-out. Treat it exactly like a clicked unsubscribe link: stop all sends to that person and add them to your suppression list. Do not try to change their mind, and do not send a follow-up asking if they are sure.
+
+### Should you reply to confirm?
+
+A short confirmation is courteous and often appreciated, as long as it is the last email they get from you:
+
+<EmailExample subject="Re: Onboarding at Fernhill & Co" from="Priya S. at Kestrel Labs" to="Marco R.">
+
+Understood, Marco. I have removed you and you will not hear from us again.
+
+Priya
+
+</EmailExample>
+
+Keep it to one or two lines. No pitch, no "but before you go", no link.
+
+### Watch for the harder cases
+
+Some replies mix an opt-out with something else: "Remove me, and if I hear from you again I will report you." Remove them first. Anything that reads as a legal threat or a formal complaint should go to a person to review, with no automatic reply. Getting the removal right is the priority either way.
+
+## Suppression lists
+
+A suppression list is the list of addresses and domains you must never email. It is what makes opt-outs stick across campaigns, imports and team members.
+
+A good suppression list:
+
+- **Is organisation-wide.** One list for every mailbox, every campaign and every person on the team.
+- **Is checked before every send,** not just at import time. Someone might opt out between the import and the third follow-up.
+- **Includes more than opt-outs.** Hard bounces, people who complained, and whole domains you should never email, such as existing customers, partners or a competitor.
+- **Supports whole domains.** An entry like `*@example-domain` covers every address at that company, which is useful when a company asks you to stop contacting all of its staff.
+- **Is permanent by default.** Remove an entry only when the person has clearly asked to hear from you again.
+
+When you import a new list, run it against the suppression list first. A lead bought or exported from somewhere else does not know that the person opted out from you last spring.
+
+## A sample footer
+
+Here is a plain-text footer you could adapt. The company and address are fictional.
+
+```text
+Priya S.
+Partnerships, Kestrel Labs
+
+Kestrel Labs Ltd, 12 Harbour Street, Bristol BS1 4AA, United Kingdom
+
+Not the right person, or prefer not to hear from us?
+Reply "unsubscribe" or use this link and we will not email you again:
+[unsubscribe link]
+```
+
+It names the person and company, gives a full postal address and explains in plain words how to opt out, with two ways to do it. Pair it with a List-Unsubscribe header that supports one-click, and make sure both the link and replies lead to the same suppression list.
+
+<Tip title="Test your own footer">
+Send a test email to a personal address, then click the unsubscribe link and reply with remove me. Check that both requests reach your suppression list and that no further emails go out.
+</Tip>
+
+### A note on the EU and UK
+
+In the EU and UK, cold email is also covered by data protection law (GDPR and the UK GDPR) and by electronic marketing rules (the ePrivacy rules, and PECR in the UK). The rules for business-to-business email differ by country, and some countries require prior consent even for B2B messages. A good footer is necessary but not sufficient: you also need a lawful basis for processing the data and a clear record of where it came from. The UK regulator, the ICO, publishes guidance on electronic marketing.
+
+## How 247Meetings helps
+
+247Meetings adds a List-Unsubscribe header, an unsubscribe link and your footer postal address to outgoing emails. Nova reads every reply, recognises opt-outs written in plain words and suppresses them straight away, and legal threats go to a person instead of getting an automatic answer. The organisation-wide suppression list supports whole domains and is checked before sends. See [compliance and suppression](/features/compliance-suppression), [reply handling](/features/reply-handling) and [human handoff](/features/human-handoff), or read the wider [deliverability guide](/guides/email-deliverability).

@@ -1,0 +1,73 @@
+---
+slug: docs-home
+---
+
+These docs are for people who set up 247Meetings and for developers who want to work with it from their own code. You will find a setup walkthrough, the REST API reference, how authentication works, and early material on the planned MCP server that lets AI assistants operate your account.
+
+If you are new, start with getting started. It takes you from connecting Google Workspace to your first launched campaign, then shows you how to make your first API request.
+
+## What is in the docs
+
+The docs are split into product setup, the API, and planned features. Each page says clearly whether what it describes is available today or still planned.
+
+### Set up the product
+
+- [Getting started](/docs/getting-started): connect Google Workspace, pass the DNS check, describe your company, products and personas, import leads, build a campaign, choose an autonomy level and launch. The page ends with your first API request.
+
+### Build with the API
+
+- [REST API reference](/docs/api): base path, response and error envelopes, cursor pagination, rate limits, and the endpoints grouped by module (campaigns, leads, approvals, replies, handoffs, bookings, metrics, deliverability and more).
+- [Authentication](/docs/authentication): organisation-scoped bearer tokens, least privilege, keeping tokens secret, rotation and revocation, and what 401 and 403 errors mean.
+
+### Planned features
+
+- [MCP server](/docs/mcp): early access. How an AI assistant will connect to 247Meetings through the Model Context Protocol, the planned tool list and the security model.
+- [MCP recipes](/docs/mcp-recipes): example prompts you could give an AI assistant once the MCP server ships, and the planned tools each one would use.
+- [Webhooks](/docs/webhooks): planned. The proposed events, payload shape, signing and retry design.
+
+### Operations
+
+- [System status](/status): where live status is published, which components are monitored and how to report a problem.
+
+## Quick links
+
+| I want to | Go to |
+|---|---|
+| Launch my first campaign | [Getting started](/docs/getting-started) |
+| Call the API with curl | [Your first API request](/docs/getting-started) |
+| See every endpoint | [REST API reference](/docs/api) |
+| Understand tokens and errors | [Authentication](/docs/authentication) |
+| Connect an AI assistant | [MCP server (early access)](/docs/mcp) |
+| Get event notifications | [Webhooks (planned)](/docs/webhooks) |
+| Check if something is down | [System status](/status) |
+
+## How the API is organised
+
+Every API request goes to one base URL followed by the base path `/api/v1`. For example, the list of campaigns lives at `/api/v1/campaigns`. Throughout these docs, paths are written relative to the base URL, so when you see `GET /api/v1/campaigns` you add your base URL in front of it.
+
+We write the base URL as `https://api.247meetings.example` in examples. That host is a placeholder. Use the base URL shown in your organisation settings until the public API host is confirmed.
+
+A few rules apply across the whole API:
+
+- **One organisation per token.** Every token is scoped to a single organisation. A request can only ever read or change data in that organisation. See [Authentication](/docs/authentication).
+- **Consistent envelopes.** Successful responses wrap results in a `data` field, and list endpoints add a `nextCursor` for the next page. Errors always come back in an `error` object with a `code`, a `message` and optional `details`.
+- **Cursor pagination.** Lists are paged with a cursor rather than page numbers, so results stay stable while new records arrive.
+- **The same rules as the dashboard.** Actions you take through the API follow the same autonomy level, suppression list and safety brakes as actions taken in the app. The API cannot send to a suppressed address or bypass an engaged auto-brake.
+
+<Note title="Placeholder hosts">
+Hostnames such as api.247meetings.example and mcp.247meetings.example in these docs are placeholders. They will be replaced with real hosts once they are confirmed.
+</Note>
+
+## What the API does not do
+
+Nova, the AI agent, does the sending, reply reading and booking work in the background. The API lets you see and steer that work: create and launch campaigns, import leads, review approvals, read replies, take handoffs and check bookings and deliverability. It does not give you a raw "send any email now" endpoint that skips ramp-up caps, send windows or approvals. Those guardrails protect your sending domain, and they apply to every route into the product.
+
+<Tip title="Working with an AI assistant">
+If you plan to connect an AI assistant, read the MCP pages alongside the API reference. The planned MCP tools wrap the same REST endpoints, so the API reference is the best guide to what each tool will be able to do.
+</Tip>
+
+## Getting help
+
+If something in the docs is unclear, wrong or missing, tell us through the [contact page](/contact). Include the page you were reading, what you tried and, for API questions, the request path and the error `code` you received. Please never paste a full token into a support message.
+
+To see the product before you build on it, you can also [book a demo](/demo).

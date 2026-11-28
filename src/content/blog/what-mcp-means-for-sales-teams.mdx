@@ -1,0 +1,122 @@
+---
+slug: what-mcp-means-for-sales-teams
+---
+
+Most sales teams now use an AI assistant for something: drafting an email, summarising a call, researching an account. But the assistant usually sits off to one side. You copy information into it, copy the answer back out, and do the actual work in your other tools yourself.
+
+The Model Context Protocol, usually shortened to MCP, is one of the main efforts to change that. This post explains what MCP is in plain language, what it could mean for day-to-day sales work, and the safety questions worth asking before you let any AI assistant act inside your sales tools.
+
+<KeyTakeaways items={[
+  'MCP is an open standard that lets AI assistants connect to tools and data in a consistent way.',
+  'For sales teams, it could mean asking an assistant to check replies, approve drafts or review a pipeline in plain language.',
+  'The important questions are about permissions, confirmation before actions and a clear audit trail.',
+  'The 247Meetings MCP server is in early access, with a waitlist. It is not generally available yet.',
+]} />
+
+## What MCP is, in plain language
+
+The Model Context Protocol is an **open standard** for connecting AI assistants to the tools and data they need. It was introduced by Anthropic in late 2024 and published openly, so that any AI application and any software product can use it.
+
+The easiest way to understand it is by analogy. Before common connectors, every device needed its own cable. A shared standard means one kind of plug fits many devices. MCP aims to do the same for AI: instead of every AI assistant needing a custom integration with every tool, a tool can offer one MCP connection, and any assistant that supports MCP can use it.
+
+### The moving parts
+
+There are two sides to an MCP connection:
+
+- **The MCP client** is the AI application you talk to, such as a chat assistant or an AI feature inside another product.
+- **The MCP server** is a small service, provided by a software product, that describes what the assistant is allowed to do with that product and carries out those actions.
+
+An MCP server typically offers **tools**, which are actions the assistant can take, such as "list recent replies" or "pause a campaign". It can also offer **resources**, which are pieces of information the assistant can read, and **prompts**, which are ready-made instructions for common tasks.
+
+When you ask the assistant something, it looks at the tools available, decides which ones would help, calls them through the MCP server and uses the results in its answer. The server, not the assistant, decides what is actually allowed.
+
+### Why it matters that it is a standard
+
+Because MCP is open and shared, the work of connecting a product to AI only needs doing once. A team that already uses an MCP-capable assistant could, in principle, connect it to its email platform, calendar, documents and other systems, and work across them from one conversation. Since its introduction, MCP has been adopted by a growing number of AI applications and developer tools, which is a large part of why it has attracted attention.
+
+## What it could mean for sales workflows
+
+Sales work involves a lot of moving between systems: checking who replied, looking at a calendar, updating a record, approving an email, chasing a colleague for an answer. Much of that is lookup and routine action, which is where an AI assistant connected through MCP could help.
+
+Here are the kinds of requests that become possible when an assistant can reach your outbound platform through MCP:
+
+- **"Show me replies from the last 24 hours that need a person."** Instead of opening a dashboard and filtering, you get a short list in the conversation.
+- **"Why did sending pause this morning?"** The assistant can look up incidents and explain what happened.
+- **"Approve the drafts waiting for the Head of Finance persona."** A reviewer can work through an approval queue in plain language, with the drafts shown for checking.
+- **"How did last week's logistics campaign do?"** The assistant can pull campaign figures and summarise them.
+- **"Which meetings are booked for Lisa M. this week?"** A manager can check calendars and bookings without switching tools.
+
+### Where it helps most
+
+The most useful early applications tend to be:
+
+- **Answering questions** that would otherwise mean clicking through several screens
+- **Summarising** activity, replies and results for a manager or a weekly meeting
+- **Routine actions** that are easy to describe and easy to check, such as pausing a campaign or approving reviewed drafts
+- **Working across tools,** for example comparing what happened in outbound with what is on the calendar
+
+### Where caution makes sense
+
+An assistant that can take actions can also take the wrong ones. Launching a campaign to the wrong list, approving drafts nobody read, or changing a safety setting are all actions where a misunderstanding costs real money and reputation. That is why the most important part of any MCP connection for sales is not what it can do, but how it is controlled.
+
+<InlineCta title="Want to try MCP with 247Meetings?" text="Our MCP server is in early access. Join the waitlist to hear when it is ready and help shape what it does." />
+
+## Safety questions to ask before connecting an AI assistant
+
+Whether you are evaluating 247Meetings or any other product with an MCP server, these are the questions worth asking.
+
+### Permissions: what can the assistant do?
+
+- **Is access scoped to your organisation?** The assistant should only ever see your data.
+- **Does it follow least privilege?** Read-only access to reports is very different from permission to launch campaigns. The safest servers make reading easy and writing deliberate.
+- **Does it respect existing roles?** If a team member cannot change a setting in the product, they should not be able to change it through an assistant either.
+- **Can you limit or revoke access?** You should be able to switch off a connection quickly.
+- **Are the most sensitive actions restricted?** Changing autonomy settings or releasing a safety brake should need an admin.
+
+### Confirmation: does a person approve actions?
+
+- **Are actions confirmed before they run?** An assistant should show what it is about to do, such as "Pause campaign: Fintech CFOs, 340 active leads", and wait for a yes.
+- **Do existing approval rules still apply?** If your organisation requires a person to review first emails, an assistant should not be a way around that.
+- **Are bulk actions handled carefully?** "Approve all" is convenient, and also the kind of instruction that deserves an extra check.
+
+### Audit trail: can you see what happened?
+
+- **Is every action recorded?** You should be able to see which actions came through an assistant, when, and on whose behalf.
+- **Can you trace a result back to a request?** If a campaign was paused, you want to know who asked and why.
+- **Is the record kept somewhere your team already looks?** An audit trail nobody checks does not protect anyone.
+
+### Data handling
+
+- **What data does the assistant receive?** Lead details and email content may pass through the AI application, so check how that application handles and stores data.
+- **Does it fit your obligations?** If you work under data protection rules such as GDPR, include the AI application in your assessment. This is not legal advice.
+
+<Note title="An assistant is not a guardrail">
+A well-built MCP server enforces limits on its own side, whatever the assistant asks for. Do not rely on the assistant to decide what is safe. Rely on permissions, confirmation and logging in the product it connects to.
+</Note>
+
+## The current status of 247Meetings and MCP
+
+To be clear about where things stand: **the 247Meetings MCP server is in early access, with a waitlist. It is not generally available today.** You cannot connect an assistant to 247Meetings through MCP yet unless you are part of early access.
+
+The plan is for the MCP server to work on top of the same controls that already govern Nova inside the product. In particular:
+
+- reading information, such as dashboards, replies and deliverability, is the natural starting point
+- actions that change things, such as launching campaigns or approving drafts, are intended to respect your organisation's [autonomy level](/features/autonomy-levels) and ask for confirmation
+- admin actions, such as changing autonomy levels or the safety brake, are intended to stay restricted to admins
+- actions are intended to appear in the same activity feed that already records everything Nova does
+
+These are plans, not features you can use today, and details may change as early access develops. You can read more and join the waitlist on the [MCP and AI connect page](/features/mcp-ai-connect).
+
+## How to prepare, whatever tools you use
+
+You do not need to wait for any particular product to get ready for AI assistants in sales. A few steps help now:
+
+1. **Tidy up roles and permissions** in the tools you already use. An assistant inherits whatever access it is given.
+2. **Decide which actions should always need a person.** Write them down before anyone connects anything.
+3. **Make sure actions are logged** and that someone reviews the log.
+4. **Start with read-only uses,** such as summaries and questions, before allowing actions.
+5. **Keep sensitive conversations with people.** Legal threats, pricing outside your normal terms and requests for a call should go to a person, however capable the assistant.
+
+## How 247Meetings helps
+
+Today, 247Meetings gives you Nova, an AI agent that runs your outbound email, handles replies and books meetings, with [four autonomy levels](/features/autonomy-levels), human handoff for sensitive replies and an activity feed of every action. MCP access, so you can work with 247Meetings from your own AI assistant, is in early access with a waitlist on the [MCP and AI connect page](/features/mcp-ai-connect). If you would like to see what is available now, [book a demo](/demo).

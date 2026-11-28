@@ -1,0 +1,122 @@
+---
+slug: mcp-recipes
+---
+
+<Note title="Early access: planned behaviour">
+The MCP server is not available yet. These recipes describe how we expect an AI assistant to work with 247Meetings once it ships. Tool names and behaviour may change. Join the waitlist at /features/mcp-ai-connect.
+</Note>
+
+These are example prompts you could give an AI assistant connected to the planned [247Meetings MCP server](/docs/mcp). Each recipe lists the planned tools the assistant would likely call. The assistant chooses the tools itself, so the exact calls may differ, but every action still runs under your token's access, your autonomy level and the usual sending guardrails.
+
+Names, campaigns and personas in these examples are fictional.
+
+## Daily review
+
+### Replies that need a human
+
+> Show replies from the last 24h that need a human.
+
+The assistant lists recent replies and open handoffs, then filters for the ones Nova passed to a person, such as legal threats, call me requests and pricing questions outside your playbook.
+
+**Planned tools:** `list_replies`, `list_handoffs`
+
+### Morning summary
+
+> Give me a summary of yesterday: emails sent, replies, meetings booked and anything that went wrong.
+
+The assistant reads the dashboard figures and checks for open incidents, then writes a short summary.
+
+**Planned tools:** `get_dashboard`, `list_incidents`
+
+## Campaigns
+
+### Launch at a chosen autonomy level
+
+> Launch the fintech-CFO campaign at autonomy level 2.
+
+The assistant finds the campaign, sets the organisation's autonomy level to L2 if it is not already, and launches. Because both are write actions, it asks you to confirm first. Changing the autonomy level is an admin action and applies to the whole organisation, so the assistant should say so.
+
+**Planned tools:** `list_campaigns`, `set_autonomy_level`, `launch_campaign`
+
+### Compare campaigns
+
+> Which of my active campaigns has the best reply-to-booking rate this month?
+
+The assistant lists active campaigns and fetches stats for each, then compares them. This is read-only.
+
+**Planned tools:** `list_campaigns`, `get_campaign_stats`
+
+### Pause before a holiday
+
+> Pause the Brightway Logistics outreach until 5 January, then remind me to resume it.
+
+The assistant pauses the campaign after you confirm. Resuming on a date would be a separate request, since scheduled resumes are not part of the planned tool list.
+
+**Planned tools:** `list_campaigns`, `pause_campaign`, later `resume_campaign`
+
+## Approvals
+
+### Approve drafts for one persona
+
+> Approve all drafts under persona 'Head of Finance'.
+
+The assistant lists pending approvals, filters by persona and shows you what it found. After you confirm, it approves them. A careful assistant shows a sample of the drafts before approving a large batch.
+
+**Planned tools:** `list_pending_approvals`, `approve_draft`
+
+### Fix a draft before it goes
+
+> The draft to Dana R. at Ledgerline mentions the wrong product. Change it to talk about our close automation module, then approve it.
+
+The assistant finds the draft, edits it and approves it once you confirm the new text.
+
+**Planned tools:** `list_pending_approvals`, `edit_draft`, `approve_draft`
+
+## Replies and booking
+
+### Correct a classification
+
+> That reply from Ben C. at Kestrel Labs was marked not now, but he asked for a call next week. Fix it and find him a slot.
+
+The assistant reclassifies the reply, checks free time on the right rep's Google Calendar and offers slots. It books once you confirm a time, with a Google Meet link as usual.
+
+**Planned tools:** `list_replies`, `reclassify_reply`, `find_free_slots`, `book_meeting`
+
+### Mark a no-show
+
+> Priya S. did not show up to today's 2pm call. Mark it as a no-show.
+
+The assistant finds the booking and updates its status. Nova's usual no-show follow-up then applies.
+
+**Planned tools:** `list_bookings`, `update_booking_status`
+
+## Deliverability and safety
+
+### Why is my brake engaged?
+
+> Why is my brake engaged?
+
+The assistant checks open incidents and deliverability, then explains what triggered the org-wide auto-brake, for example a rising bounce rate on one mailbox, and what to fix. Releasing the brake is a separate, admin-only step.
+
+**Planned tools:** `list_incidents`, `get_deliverability`, and only on request `engage_or_release_brake`
+
+### DNS health check
+
+> Are SPF, DKIM and DMARC all passing on our sending domains?
+
+The assistant reads deliverability results and reports any failing record. If you need help fixing one, the [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc) explains each.
+
+**Planned tools:** `get_deliverability`
+
+## Writing good prompts
+
+- **Name the thing.** Say which campaign, persona or lead you mean. It saves the assistant guessing.
+- **Give a time range.** "Last 24h" or "this month" keeps answers focused.
+- **Ask to see before acting.** For batch actions, ask the assistant to show you what it will change first.
+- **Use the right token.** A read-only token is enough for the review and reporting recipes above.
+
+<Tip title="Start with read-only recipes">
+The daily review, compare and DNS recipes only read data. They are a low-risk way to try an assistant with your account before you allow any write tools.
+</Tip>
+
+Want these recipes for real? [Join the MCP waitlist](/features/mcp-ai-connect).

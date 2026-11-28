@@ -1,0 +1,137 @@
+---
+slug: how-cold-email-works-2026
+---
+
+A cold email looks simple from the outside. Someone writes a few sentences, presses send, and a stranger either replies or does not. Underneath, a lot has to go right: a domain that inbox providers trust, a list of real people, a message that passes filters and then earns a human answer, and a fast, sensible response once that answer arrives.
+
+This post walks through that whole journey as it works today, then looks at what has changed in the last few years and what has stayed exactly the same. If you are new to outbound, it is a map. If you have been sending for years, it is a useful check on which habits still hold up.
+
+<KeyTakeaways items={[
+  'Every cold email passes through the same stages: domain, list, sending, filtering, reading, replying and booking.',
+  'Since 2024, Gmail and Yahoo expect authenticated mail, and bulk senders face stricter rules on DMARC, unsubscribes and spam complaints.',
+  'AI makes writing cheap, so relevance and honesty matter more, not less.',
+  'The basics still win: a small clear ask, follow-ups in the same thread and fast human replies.',
+]} />
+
+## The journey of one cold email
+
+It helps to follow a single email from start to finish. Say Priya S., who runs sales at Northfield Analytics, wants to reach Daniel Okafor, Head of Operations at Brightway Logistics.
+
+### 1. The domain and mailbox
+
+Before Priya writes anything, her email needs somewhere trustworthy to come from. That means a mailbox on a domain her company controls, through a normal email provider, with three DNS records in place:
+
+- **SPF** lists which servers may send mail for the domain.
+- **DKIM** signs each message so the receiver can check it came from the domain and was not altered.
+- **DMARC** tells receivers what to do when those checks fail, and where to send reports.
+
+The mailbox also needs a history. A brand-new mailbox that sends hundreds of messages on its first day looks like a spammer, because that is what spammers do. So mailboxes start small and ramp up over several weeks, with a daily cap that stays in place even after.
+
+### 2. The list
+
+Next comes the list. Priya does not want "logistics companies". She wants operations leaders at mid-sized logistics firms with a specific problem her product solves. Each address is verified before sending, duplicates are removed, and the list is checked against a suppression list of people who have opted out, hard-bounced or should never be emailed, such as existing customers.
+
+A bad list is not only a targeting problem. Invalid addresses bounce, bounces hurt the sender's reputation, and a damaged reputation sends even good emails to spam.
+
+### 3. Writing and sending
+
+Priya writes a short, plain email about one problem with one small ask. It goes out during Daniel's working hours, in his time zone, and sends are spaced naturally across the day rather than fired in one burst.
+
+<EmailExample subject="Late carrier updates at Brightway" from="Priya S. at Northfield Analytics" to="Daniel Okafor, Head of Operations">
+
+Hi Daniel,
+
+Most operations teams your size still learn about late shipments from the customer first. Northfield pulls carrier updates into one view and flags delays before anyone has to ask.
+
+Would a 20-minute look next week be useful?
+
+Priya
+
+</EmailExample>
+
+### 4. Filtering and inbox placement
+
+When the email arrives, Daniel's provider runs checks before he ever sees it. Does SPF or DKIM pass? Does the domain in the From line line up with the authenticated domain? Does this sender have a good reputation? Have other recipients marked similar mail as spam? The answer decides whether the email lands in the inbox, a secondary tab or the spam folder. Nobody outside the provider controls this decision, which is why no honest tool can guarantee inbox placement.
+
+### 5. Reading and replying
+
+If the email lands, Daniel gives it a few seconds. He decides quickly whether it is about his real situation and whether answering is easy. If he replies, the reply might be "interested", "not now, try in March", an out-of-office, a question about price or a request to be removed. Each of these needs a different response.
+
+### 6. Booking the meeting
+
+If Daniel is interested, the fastest path to a meeting is a reply with two or three specific times from Priya's real calendar, followed by an invite with a video link and a reminder before the call. Every extra round of "when works for you?" is a chance for him to drift away.
+
+## What changed in recent years
+
+The journey above would have looked similar ten years ago. What has changed is how strict each step has become, and how crowded the inbox is.
+
+### Sender requirements became formal
+
+In late 2023, Google and Yahoo announced requirements for anyone sending to their users, with enforcement starting in February 2024. All senders are expected to authenticate their mail with SPF or DKIM. Bulk senders, which Google describes as those sending around 5,000 or more messages a day to Gmail accounts, must have SPF, DKIM and DMARC in place, keep their From domain aligned, offer one-click unsubscribe and honour unsubscribes within two days. Google also tells senders to keep their spam complaint rate below 0.1% and never let it reach 0.3%.
+
+For many cold emailers, this turned deliverability from a nice-to-have into a precondition. We cover the details in [Gmail and Yahoo bulk sender rules, explained](/blog/gmail-yahoo-bulk-sender-rules).
+
+### AI made writing cheap
+
+Writing a passable email now takes seconds. That has two effects. Teams can personalise at a scale that used to need a room full of people. It also means inboxes are fuller than ever with emails that sound fluent and say nothing. Readers have learned to spot generic AI copy: a compliment about a recent post, a vague claim, a long paragraph about the sender's company.
+
+The result is that the bar for relevance has gone up. Fluency is no longer a signal of effort. Specificity is.
+
+### Buyers expect more
+
+Buyers research on their own and arrive at conversations with more context. They expect an email to show that the sender understands their role and their problem. They also expect it to be easy to say no. An email that is hard to opt out of, or that keeps coming after a clear "not interested", now feels less like persistence and more like a reason to press the spam button.
+
+<InlineCta title="See the whole journey run on autopilot" text="Nova writes, sends, follows up, reads every reply and books the meeting on the right rep’s calendar." />
+
+## What still works
+
+Plenty of advice from years ago still holds, because it was never about tricks in the first place.
+
+### One persona, one problem, one ask
+
+An email that tries to speak to every role speaks to nobody. Write for one type of reader about one problem they recognise, and ask for something small: a short call, a quick answer or permission to send more.
+
+### Short and plain
+
+A few sentences that fit on a phone screen, written the way a person writes. No images, no attachments and few or no links in the first email. This reads better and tends to filter better.
+
+### Follow-ups in the same thread
+
+Many replies come from follow-ups rather than the first email. Two to four follow-ups over a couple of weeks is a common pattern, though there is no magic number. Each one should add something new, sit in the same thread and stop the moment any reply arrives. Our [cold email playbook](/guides/cold-email-playbook) covers this in more depth.
+
+### Fast, sensible replies
+
+The point at which someone says "this looks interesting" is the warmest they will ever be. A same-day answer with specific times keeps that momentum. Just as important is handling the other replies properly: pausing for an out-of-office, coming back later after a "not now", suppressing opt-outs at once and passing legal complaints or call requests to a person.
+
+## What no longer works
+
+Some habits that once seemed harmless now carry real risk.
+
+- **Blasting from one mailbox.** Pushing a single mailbox to high volume is the quickest route to the spam folder. Spreading sends across several ramped mailboxes, each with a cap, is safer. See [how many cold emails to send per day per mailbox](/blog/cold-emails-per-day-per-mailbox).
+- **Unverified lists.** Bought or stale lists bounce, and bounce rates feed directly into reputation.
+- **Fake replies.** Starting a subject with "Re:" when there was no earlier conversation is misleading, and under US CAN-SPAM, deceptive subject lines are not allowed.
+- **Ignoring opt-outs.** A missed "please remove me" is both a compliance problem and a likely spam complaint.
+- **Measuring sends.** Volume is not the goal. A campaign with fewer sends and more meetings is the better campaign.
+
+## A quick self-check for 2026
+
+If you want to know whether your cold email setup fits how things work today, run through these questions:
+
+1. Do SPF, DKIM and DMARC pass for every domain you send from? Our [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc) explains each one.
+2. Does every mailbox have a ramp-up plan and a daily cap?
+3. Do you verify every list and check it against one suppression list for the whole organisation?
+4. Does every email include a clear way to opt out, and do you honour opt-outs quickly?
+5. Do you know your bounce and complaint rates, and do you pause sending when they rise?
+6. Are your emails written for one persona, about one problem, with one small ask?
+7. Does every follow-up stop on reply?
+8. Does every interested reply get a same-day answer with specific times?
+
+If any answer is "no" or "not sure", start there.
+
+<Note title="Not legal advice">
+Email rules differ by country. In the EU and UK, data protection and electronic marketing laws apply, and some countries require consent even for B2B email. Check the rules that apply to your leads with a legal advisor.
+</Note>
+
+## How 247Meetings helps
+
+247Meetings runs this journey for you. Nova sends from your Google Workspace mailboxes with ramp-up schedules and daily caps, writes each email from your company profile and personas, follows up in the same thread and stops on reply. It reads every reply, sorts it into one of nine types, and books interested leads on the right rep’s Google Calendar with a Meet link and reminders. [Deliverability guardrails](/features/deliverability-guardrails) such as DNS checks and an auto-brake on bounce and complaint rates help protect your domain, and you choose how much Nova does on its own through [autonomy levels](/features/autonomy-levels). See [how it works](/how-it-works) for the full picture.

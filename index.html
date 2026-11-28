@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#060918" />
+    <meta property="og:site_name" content="247Meetings" />
+    <!-- Per-page title, description, canonical and social tags are added by <PageMeta>. -->
+    <noscript><style>.reveal,.enter,.enter-pop,.mock-anim>*>*{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}</style></noscript>
+    <script>
+      // Home intro plays once per session: hide it on reloads before first paint.
+      try {
+        if (sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('intro-seen')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

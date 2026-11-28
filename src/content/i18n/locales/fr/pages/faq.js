@@ -1,0 +1,97 @@
+// DRAFT translation by Claude — needs native-speaker review before launch.
+export const faqPage = {
+  meta: {
+    title: 'Questions fréquentes | 247Meetings',
+    description:
+      'Réponses sur Nova, la délivrabilité, la sécurité, la facturation et MCP : comment 247Meetings envoie, répond, prend des rendez-vous et protège votre domaine.',
+  },
+  hero: {
+    title: 'Questions fréquentes',
+    description: 'Tout ce que l’on nous demande avant et après le démarrage avec 247Meetings. Recherchez ou parcourez par thème.',
+  },
+  groups: [
+    {
+      label: 'Produit',
+      items: [
+        { question: 'Que fait exactement Nova ?', answer: 'Nova rédige et envoie vos premiers e-mails et relances, lit chaque réponse, la classe dans l’un des neuf types, y répond, propose des créneaux et réserve le rendez-vous dans l’agenda Google du bon commercial, avec un lien Meet. Il envoie aussi des rappels et relance les absences.' },
+        { question: 'Dois-je laisser l’IA envoyer seule ?', answer: 'Non. Il existe quatre niveaux d’autonomie. Au niveau 1, vous approuvez chaque e-mail. Au niveau 4, Nova fonctionne seule. La plupart des équipes commencent au niveau 1 et montent à mesure qu’elles font confiance aux brouillons.' },
+        { question: 'Quels fournisseurs de messagerie prenez-vous en charge ?', answer: 'Google Workspace aujourd’hui. Nova envoie depuis vos propres boîtes via une délégation à l’échelle du domaine, et prend des rendez-vous dans Google Agenda. La prise en charge des comptes Gmail hors Workspace est en cours.' },
+        { question: 'Qu’est-ce qu’un niveau d’autonomie ?', answer: 'Un réglage qui détermine ce que Nova fait sans votre approbation : le niveau 1 relit chaque e-mail, le niveau 2 seulement les premiers e-mails, le niveau 3 seulement les modèles approuvés, et le niveau 4 est le pilotage automatique complet.' },
+        { question: 'Quels types de réponses Nova reconnaît-il ?', answer: 'Neuf : intéressé, objection, pas maintenant, absence, désinscription, menace juridique, demande d’appel, transféré et rebond. Chacun a sa propre action.' },
+        { question: 'Comment Nova prend-il les rendez-vous ?', answer: 'Il lit les créneaux libres dans l’agenda Google du commercial assigné, propose des horaires dans sa réponse et réserve celui que choisit le prospect, avec un lien Google Meet et des rappels.' },
+        { question: 'Puis-je importer mes propres prospects ?', answer: 'Oui. Importez un CSV, confirmez l’association de colonnes proposée, et la vérification supprime les adresses invalides et supprimées.' },
+        { question: 'Fonctionne-t-il avec mon CRM ?', answer: 'Vous pouvez dès aujourd’hui connecter HubSpot, Salesforce ou Pipedrive. L’envoi des rendez-vous et de l’activité vers le CRM arrive bientôt.' },
+        { question: 'Plusieurs personnes peuvent-elles utiliser un même compte ?', answer: 'Oui. Invitez vos collègues et attribuez à chacun un rôle qui détermine ce qu’il peut faire.' },
+        { question: 'Fonctionne-t-il pour les agences qui gèrent plusieurs clients ?', answer: 'Oui. Chaque client peut avoir son propre espace de travail, et vous passez de l’un à l’autre depuis une seule connexion.' },
+      ],
+    },
+    {
+      label: 'Délivrabilité',
+      items: [
+        { question: 'Comment protégez-vous mon domaine d’envoi ?', answer: 'Les nouvelles boîtes montent en charge lentement. Les envois ont lieu en semaine pendant les heures ouvrées locales de chaque prospect. Si les taux de rebond ou de plaintes dépassent votre limite, un frein automatique suspend les envois et ouvre un incident. Nous vérifions aussi vos enregistrements SPF, DKIM et DMARC et contrôlons les listes noires.' },
+        { question: 'Garantissez-vous la réception dans la boîte de réception ?', answer: 'Non. Personne ne peut honnêtement le garantir. Nous gardons des volumes raisonnables, vérifions votre configuration et arrêtons vite les envois si quelque chose semble anormal.' },
+        { question: 'Quand les e-mails sont-ils envoyés ?', answer: 'Du lundi au vendredi, entre 9 h et 17 h dans le fuseau horaire de chaque prospect, avec des intervalles naturels entre les envois.' },
+        { question: 'Qu’est-ce que le frein automatique ?', answer: 'Un arrêt à l’échelle de l’organisation qui suspend les envois si les taux de rebond ou de plaintes dépassent les limites que vous définissez, et ouvre un incident.' },
+        { question: 'Disposez-vous d’un réseau de préchauffage ?', answer: 'Non. Les nouvelles boîtes suivent un calendrier de montée en charge qui augmente progressivement le volume d’envoi réel.' },
+        { question: 'Quels enregistrements DNS vérifiez-vous ?', answer: 'SPF, DKIM et DMARC pour chaque domaine d’envoi, ainsi que le CNAME de votre domaine de suivi personnalisé et des contrôles de listes noires.' },
+        { question: 'Puis-je utiliser mon propre domaine de suivi ?', answer: 'Oui, et nous le recommandons. Pointez un CNAME comme track.votreentreprise.fr vers 247Meetings, ou désactivez le suivi des ouvertures et des clics.' },
+        { question: 'Comment gérez-vous les désinscriptions ?', answer: 'Les réponses de désinscription, les clics de désabonnement et les rebonds définitifs sont ajoutés à votre liste de suppression, que toutes les campagnes respectent.' },
+        { question: 'Puis-je empêcher l’envoi à une entreprise entière ?', answer: 'Oui. Ajoutez *@domaine à votre liste de suppression pour bloquer toutes les adresses de ce domaine.' },
+      ],
+    },
+    {
+      label: 'Sécurité',
+      items: [
+        { question: 'Quels accès 247Meetings demande-t-il à Google Workspace ?', answer: 'Quatre périmètres : envoyer des e-mails, lire et organiser les e-mails, gérer les événements d’agenda et lire l’annuaire des utilisateurs. Votre administrateur les accorde via une délégation à l’échelle du domaine.' },
+        { question: 'Peut-on retirer l’accès ?', answer: 'Oui. Un administrateur Workspace peut retirer 247Meetings de la délégation à l’échelle du domaine dans Google Admin à tout moment.' },
+        { question: 'Prenez-vous en charge l’authentification à deux facteurs ?', answer: 'Oui. Codes d’application d’authentification (TOTP) et codes de secours.' },
+        { question: 'Prenez-vous en charge l’authentification unique (SSO) ?', answer: 'Le SSO ne fait pas partie du produit aujourd’hui. Dites-nous si c’est une exigence.' },
+        { question: 'Existe-t-il un journal d’audit ?', answer: 'Oui. Chaque action de l’agent est enregistrée dans le fil d’activité, et les approbations et modifications sont rattachées à la personne qui les a faites.' },
+        { question: 'Qui peut modifier les réglages de sécurité ?', answer: 'Seulement les rôles que vous autorisez. Relever le niveau d’autonomie ou lever le frein automatique est généralement réservé aux administrateurs.' },
+        { question: 'Où trouver la liste des sous-traitants ?', answer: 'Dans le centre de confiance, avec notre politique de confidentialité et notre accord de traitement des données.' },
+        { question: 'Comment signaler un problème de sécurité ?', answer: 'Utilisez la page de contact et choisissez « Sécurité et conformité ».' },
+      ],
+    },
+    {
+      label: 'Facturation',
+      placeholder: true,
+      items: [
+        { question: 'Facturez-vous par utilisateur ?', answer: 'Non. Les forfaits reposent sur les boîtes d’envoi, pas sur le nombre de personnes qui se connectent. Invitez toute votre équipe.' },
+        { question: 'Y a-t-il un essai gratuit ?', answer: 'Oui. Chaque forfait en libre-service commence par un essai gratuit de 14 jours. Aucune carte n’est requise, et Nova fonctionne au niveau 1 : vous approuvez chaque e-mail pendant l’essai.' },
+        { question: 'Puis-je changer de forfait plus tard ?', answer: 'Oui. Passez à un forfait supérieur à tout moment : les nouvelles limites s’appliquent immédiatement. Un passage à un forfait inférieur prend effet au début de votre prochaine période de facturation.' },
+        { question: 'Y a-t-il une remise annuelle ?', answer: 'Réponse fictive : la facturation annuelle permet d’économiser environ 20 %. Les conditions définitives sont en cours de validation.' },
+        { question: 'Quels moyens de paiement acceptez-vous ?', answer: 'Réponse fictive : les principales cartes bancaires, avec facturation pour les forfaits annuels et entreprise.' },
+        { question: 'Puis-je résilier à tout moment ?', answer: 'Réponse fictive : les forfaits mensuels peuvent être résiliés avant la prochaine date de facturation.' },
+        { question: 'Garantissez-vous un nombre de rendez-vous ?', answer: 'Non, et méfiez-vous de ceux qui le font. Les résultats dépendent de votre offre, de votre liste et de votre marché. Ce que nous garantissons, c’est que chaque réponse est lue et traitée.' },
+      ],
+    },
+    {
+      label: 'MCP et IA',
+      items: [
+        { question: 'Qu’est-ce que MCP ?', answer: 'Le Model Context Protocol, une norme ouverte qui permet aux assistants IA d’utiliser les outils et les données d’autres logiciels.' },
+        { question: 'Le serveur MCP de 247Meetings est-il disponible ?', answer: 'Pas encore. Il est en accès anticipé. Inscrivez-vous sur la liste d’attente de la page MCP.' },
+        { question: 'Que pourra faire un assistant IA via MCP ?', answer: 'Le projet prévoit de lister les campagnes et les réponses, d’approuver des brouillons, de lancer des campagnes et de réserver des rendez-vous, selon votre niveau d’autonomie.' },
+        { question: 'Les actions MCP seront-elles journalisées ?', answer: 'Oui. Elles sont prévues dans le même fil d’activité que tout le reste.' },
+        { question: 'Nova rédige-t-il les e-mails avec l’IA ?', answer: 'Oui. Nova utilise un grand modèle de langage de premier plan, guidé par le profil de votre entreprise, vos produits, vos personas et des contrôles anti-spam.' },
+        { question: 'L’IA peut-elle dire quelque chose que nous ne voulons pas ?', answer: 'Les personas définissent le ton et les sujets à éviter, et aux niveaux 1 et 2 vous approuvez les e-mails avant leur envoi.' },
+        { question: 'Existe-t-il une API REST ?', answer: 'Oui. La même API que celle sur laquelle fonctionne le produit, avec des jetons limités à l’organisation. Consultez la documentation de l’API.' },
+      ],
+    },
+  ],
+  cta: { title: 'Une question en suspens ?', description: 'Posez-la-nous directement lors d’une démo de 30 minutes.' },
+  labels: {
+    home: 'Accueil',
+    faq: 'Questions fréquentes',
+    searchLabel: 'Rechercher des questions',
+    searchPlaceholder: 'Recherchez une question, p. ex. « désinscription » ou « 2FA »',
+    clearSearch: 'Effacer la recherche',
+    topicsLabel: 'Thèmes de la FAQ',
+    allTopics: 'Tous les thèmes',
+    questionOne: 'question',
+    questionMany: 'questions',
+    noMatch: 'Aucune question ne correspond à « {query} ».',
+    tryAnother: 'Essayez un autre mot ou',
+    askDirectly: 'contactez-nous directement',
+    sampleAnswers: 'Réponses fictives',
+  },
+}

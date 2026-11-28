@@ -1,0 +1,135 @@
+---
+slug: spf-vs-dkim-vs-dmarc
+---
+
+SPF, DKIM and DMARC come up in every conversation about email deliverability, usually as a single breath: "make sure your SPF, DKIM and DMARC are set up." They are related, but they do different jobs, and knowing which does what makes it much easier to fix problems when something fails.
+
+This post is a short comparison, not a setup guide. It explains what each record does, what it does not do, and how the three work together. When you are ready to configure them, our full [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc) walks through each step.
+
+<KeyTakeaways items={[
+  'SPF says which servers may send for your domain.',
+  'DKIM signs each message so receivers can check it is genuine and unaltered.',
+  'DMARC ties the two to your visible From address and tells receivers what to do when checks fail.',
+  'You need all three: each covers a gap the others leave open.',
+]} />
+
+## The problem all three solve
+
+Email was designed without any built-in way to prove who sent a message. Anyone can type any address into the From line. Spammers and fraudsters have relied on that for decades.
+
+SPF, DKIM and DMARC are three separate standards, added over time, that let a receiving server answer a simple question: is this message really from the domain it claims to be from? Each one answers a slightly different part of that question, and each is published as a record in your domain’s DNS, the public directory that tells the internet how your domain works.
+
+Since 2024, Gmail and Yahoo expect every sender to use SPF or DKIM, and bulk senders to use all three. We explain those rules in [Gmail and Yahoo bulk sender rules, explained](/blog/gmail-yahoo-bulk-sender-rules).
+
+## SPF: who is allowed to send
+
+**SPF** (Sender Policy Framework) is a TXT record on your domain that lists the servers and services allowed to send email for it. When a message arrives, the receiving server looks at which server delivered it and checks whether that server is on your list.
+
+A simple SPF record for a domain that sends through Google Workspace looks like this:
+
+```
+v=spf1 include:_spf.google.com ~all
+```
+
+The `include` part says "Google’s servers are allowed". The ending says what to do with servers that are not listed: `~all` means treat them with suspicion, and `-all` means fail them.
+
+### What SPF does well
+
+It is simple, and it stops the crudest kind of spoofing: someone sending from a random server and claiming to be you.
+
+### Where SPF falls short
+
+- **It checks the wrong address.** SPF checks the hidden "envelope" sender used during delivery, not the From address the reader sees. On its own, it does not stop someone forging your visible From line.
+- **It breaks on forwarding.** When a message is forwarded, it arrives from the forwarder’s server, which is not on your list.
+- **It has a lookup limit.** An SPF check may trigger no more than 10 DNS lookups. Every `include` counts, and some include others. Add too many services and SPF fails for everyone.
+- **One record only.** A domain should have exactly one SPF record. Two records cause errors.
+
+<InlineCta title="Check your records before you send" text="247Meetings checks SPF, DKIM, DMARC and your tracking CNAME for every sending domain." />
+
+## DKIM: is this message genuine
+
+**DKIM** (DomainKeys Identified Mail) adds a digital signature to each message. Your sending service signs the message with a private key it keeps secret. The matching public key is published in your DNS, under a name called a selector, for example something like `google._domainkey.yourdomain`.
+
+When the message arrives, the receiving server reads the signature, fetches the public key and checks that the signature matches. If it does, two things are proven: the message was signed by someone who holds your domain’s key, and the signed parts were not changed on the way.
+
+### What DKIM does well
+
+- **It survives forwarding** in most cases, because the signature travels with the message rather than depending on which server delivered it.
+- **It proves integrity.** If someone edits the signed content in transit, the check fails.
+- **It works per service.** Each service that sends as you can have its own selector and key.
+
+### Where DKIM falls short
+
+- **It does not say what to do on failure.** A failed or missing DKIM signature is just information. The receiver decides what to make of it.
+- **The signing domain can be anything.** A message can carry a valid DKIM signature from the sending service’s own domain rather than yours. That proves the service sent it, not that you did.
+- **Keys need care.** If you change providers or rotate keys, the old selector must be cleaned up and the new one published.
+
+## DMARC: the policy that ties it together
+
+**DMARC** (Domain-based Message Authentication, Reporting and Conformance) is a TXT record published at `_dmarc.yourdomain`. It does three things the other two cannot.
+
+### 1. It checks alignment
+
+DMARC asks whether the domain that passed SPF or DKIM matches the domain in the visible From address. This is called alignment. It closes the gap where a message passes SPF or DKIM for some unrelated domain while showing your name to the reader. For a message to pass DMARC, at least one of SPF or DKIM must pass and be aligned with the From domain.
+
+### 2. It sets a policy
+
+DMARC tells receivers what you want done with messages that fail:
+
+- `p=none`: take no special action, just report. This is where most domains start.
+- `p=quarantine`: treat failing messages as suspicious, usually by sending them to spam.
+- `p=reject`: refuse failing messages outright.
+
+### 3. It sends reports
+
+With a `rua` tag pointing to an email address, receivers send you regular aggregate reports showing which servers sent mail as your domain and whether it passed. This is how you find the forgotten tool that sends invoices from your domain without being in your SPF record.
+
+A starter DMARC record looks like this:
+
+```
+v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain
+```
+
+### Where DMARC falls short
+
+DMARC depends on SPF and DKIM. If neither is set up properly, DMARC has nothing to work with, and a strict policy will block your own legitimate mail. It also does not judge content or reputation. A perfectly authenticated message can still land in spam if recipients complain about it.
+
+## Side by side
+
+Here is the comparison in one place.
+
+**What it answers**
+
+- SPF: was this message delivered by a server the domain allows?
+- DKIM: was this message signed by the domain, and is it unchanged?
+- DMARC: does the authenticated domain match the From address, and what should happen if not?
+
+**Where it lives in DNS**
+
+- SPF: a TXT record on the domain itself.
+- DKIM: a TXT record under a selector, at `selector._domainkey.yourdomain`.
+- DMARC: a TXT record at `_dmarc.yourdomain`.
+
+**Common failure**
+
+- SPF: too many lookups, two records, or a sending service missing from the list.
+- DKIM: signing not switched on for a service, or a key published under the wrong selector.
+- DMARC: no record at all, or a strict policy set before all legitimate mail passes.
+
+## Why you need all three
+
+It is tempting to think that one of them is enough. Each one, on its own, leaves a gap:
+
+- SPF alone does not protect the From address the reader sees, and fails on forwarding.
+- DKIM alone proves that someone signed the message, not necessarily that it was you, and gives receivers no instructions.
+- DMARC alone does nothing, because it relies on SPF and DKIM results.
+
+Together, they give receivers a clear answer: this message came from an allowed source, it was signed by the domain in the From line, it was not changed, and here is what to do if any of that is ever untrue. That clarity is part of how your domain earns a good reputation.
+
+<Tip title="Authentication is the floor, not the ceiling">
+Passing SPF, DKIM and DMARC tells inbox providers who you are. It does not tell them your email is wanted. Low complaint rates, clean lists and sensible volume still decide where your email lands.
+</Tip>
+
+## How 247Meetings helps
+
+247Meetings checks SPF, DKIM, DMARC and your tracking CNAME for each sending domain, and runs blacklist checks, so you can spot problems before a campaign starts. You can also run a quick public check with our [deliverability checker](/tools/deliverability-checker). For the wider picture, including ramp-up and complaint limits, see [deliverability guardrails](/features/deliverability-guardrails) and our [email deliverability guide](/guides/email-deliverability).

@@ -1,0 +1,112 @@
+---
+slug: webhooks
+---
+
+<Note title="Planned: webhooks are not available yet">
+Webhooks are not available yet. This page describes the proposed design so you can plan integrations. Event names, payloads, signing and retry behaviour may all change before release.
+</Note>
+
+Webhooks will let 247Meetings tell your systems when something happens, instead of you polling the API. When Nova books a meeting or a campaign is paused, 247Meetings would send an HTTP POST to a URL you choose, and your code could update a CRM, post to a team channel or start your own workflow.
+
+Until webhooks ship, you can get the same information by polling the [REST API](/docs/api), for example listing replies or bookings with a cursor.
+
+## How webhooks would work
+
+The proposed flow:
+
+1. You register an endpoint URL in your organisation settings and choose which events to receive.
+2. 247Meetings gives you a signing secret for that endpoint.
+3. When an event happens, 247Meetings sends a POST request with a JSON body to your URL, signed with the secret.
+4. Your endpoint verifies the signature and responds with a 2xx status code quickly.
+5. If delivery fails, 247Meetings retries later.
+
+Endpoints would be scoped to one organisation, like API tokens. Your endpoint must use HTTPS.
+
+## Proposed events
+
+All event names below are proposed.
+
+| Event (proposed) | When it would fire |
+|---|---|
+| `reply.classified` | Nova has read a reply and classified it, for example as interested, objection, not now or opt-out |
+| `meeting.booked` | A meeting has been booked on a rep's Google Calendar |
+| `meeting.no_show` | A booked meeting was marked as a no-show |
+| `campaign.paused` | A campaign was paused, by a person or by a safety rule |
+| `incident.opened` | An incident was opened, such as the org-wide auto-brake engaging or a mailbox being auto-paused |
+| `lead.suppressed` | A lead was added to the suppression list, for example after an opt-out |
+
+We expect to add more events over time. If there is one you need, tell us through the [contact page](/contact).
+
+## Proposed payload
+
+Every event would share the same outer shape: an event ID, the event type, a timestamp, the organisation it belongs to and a `data` object specific to the event. This example is illustrative and uses fictional data.
+
+```json
+{
+  "id": "evt_01J0B7T5QK",
+  "type": "meeting.booked",
+  "createdAt": "2026-11-25T10:06:12Z",
+  "organisationId": "org_5RM2",
+  "data": {
+    "bookingId": "bkg_3F9A",
+    "campaignId": "cmp_01HZX4K2",
+    "leadEmail": "dana.r@ledgerline.example",
+    "repEmail": "maya.chen@orbitly.example",
+    "startsAt": "2026-12-02T15:00:00Z",
+    "endsAt": "2026-12-02T15:30:00Z",
+    "meetLink": "https://meet.google.com/abc-defg-hij"
+  }
+}
+```
+
+A proposed request would arrive with headers like these:
+
+```http
+POST /hooks/247meetings HTTP/1.1
+Host: your-app.example
+Content-Type: application/json
+X-247-Event: meeting.booked
+X-247-Delivery: dlv_8KQ2
+X-247-Timestamp: 1764065172
+X-247-Signature: v1=5d41402abc4b2a76b9719d911017c592
+```
+
+Header names are proposed and the signature value above is a dummy.
+
+## Signing and verification (planned design)
+
+Each delivery is planned to be signed with an HMAC using SHA-256 and your endpoint's signing secret. The signature would cover the timestamp and the raw request body, so an attacker cannot change either without the signature failing.
+
+To verify a delivery, your endpoint would:
+
+1. Read the timestamp and signature headers.
+2. Reject the request if the timestamp is too old, which protects against replayed requests. The allowed window is to confirm.
+3. Build the signed string from the timestamp and the raw body, exactly as received, before any JSON parsing.
+4. Compute the HMAC with your secret and compare it to the signature using a constant-time comparison.
+5. Only then trust and process the payload.
+
+A sketch in shell, to show the idea:
+
+```bash
+# Planned design: the exact signed string format is to confirm
+printf '%s.%s' "$TIMESTAMP" "$RAW_BODY" \
+  | openssl dgst -sha256 -hmac "$SIGNING_SECRET"
+```
+
+Keep the signing secret out of source control, and rotate it if you think it has been exposed.
+
+## Retries and delivery (planned design)
+
+- **Success** means your endpoint returned a 2xx status code within a short timeout. Respond quickly and do heavy work in the background.
+- **Failures**, such as timeouts, connection errors or non-2xx responses, would be retried with increasing delays over a limited period. The schedule and the total retry window are to confirm.
+- **At least once.** An event may be delivered more than once. Use the event `id` to ignore duplicates.
+- **Order is not guaranteed.** Use `createdAt` and fetch the latest state from the API if order matters to you.
+- **Persistent failures** may cause an endpoint to be disabled, with a notice to your organisation admins. Details are to confirm.
+
+<Tip title="Plan for duplicates now">
+If you build an integration against polling today, store the IDs of the replies and bookings you have processed. The same habit will make moving to webhooks straightforward.
+</Tip>
+
+## Tell us what you need
+
+Webhooks are planned, not built. If you have a use case, such as pushing booked meetings to your own tools, please describe it through the [contact page](/contact). Real use cases help us decide which events come first.

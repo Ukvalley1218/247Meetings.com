@@ -1,0 +1,240 @@
+---
+slug: api
+---
+
+<Note title="Reference in progress">
+This reference is being generated from the backend route tables; endpoints marked to confirm may change.
+</Note>
+
+The 247Meetings REST API lets you read and steer the work Nova does: campaigns, leads, approvals, replies, handoffs, bookings, metrics and deliverability. It is the same API the app uses, and it follows the same rules, so the autonomy level, suppression list and auto-brake apply to every request.
+
+## Basics
+
+### Base path
+
+All endpoints live under `/api/v1`. Examples use the placeholder host `https://api.247meetings.example`; use the base URL shown in your organisation settings.
+
+### Authentication
+
+Send an organisation-scoped JWT as a bearer token on every request:
+
+```http
+GET /api/v1/campaigns HTTP/1.1
+Host: api.247meetings.example
+Authorization: Bearer YOUR_TOKEN
+Accept: application/json
+```
+
+A token only ever sees one organisation. See [Authentication](/docs/authentication) for scopes, rotation and error handling.
+
+### Response envelope
+
+Successful responses wrap the result in `data`. List endpoints also return `nextCursor`, which is `null` on the last page:
+
+```json
+{ "data": [], "nextCursor": "eyJpZCI6ImNtcF8wMUhaWDRLMiJ9" }
+```
+
+### Error envelope
+
+Errors use an HTTP status code and a consistent body. `details` is optional and carries extra context, such as which field failed validation:
+
+```json
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "name is required",
+    "details": { "field": "name" }
+  }
+}
+```
+
+Error codes in these docs are examples. The full list of codes is to confirm.
+
+### Pagination
+
+Lists use keyset pagination. Make the first request without a cursor, then pass the `nextCursor` value from each response as the `cursor` query parameter until `nextCursor` is `null`. Cursors are opaque: do not parse or build them yourself. Keyset paging keeps results stable while new replies or bookings arrive. The name and maximum of any page size parameter are to confirm.
+
+### Rate limits
+
+Requests are rate limited. When you exceed a limit the API returns HTTP 429. Back off and retry later, ideally with increasing delays. The exact limits, and whether responses include headers that show your remaining allowance, are to confirm.
+
+## Endpoints by module
+
+Endpoints are grouped by backend module. Paths are relative to the base URL. Anything marked "to confirm" has a method or sub-path that has not been verified yet.
+
+### auth
+
+Login, token refresh and two-factor endpoints. These are listed in the generated reference once it is published. For API tokens, see [Authentication](/docs/authentication).
+
+### org-admin
+
+<ApiEndpoint method="PATCH" path="/api/v1/org/settings" title="Update organisation settings (to confirm)">
+Organisation-wide settings, including engaging or releasing the auto-brake. Admin only. Method to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="PUT" path="/api/v1/approvals/autonomy" title="Set autonomy level (to confirm)">
+Sets the organisation's autonomy level, L1 to L4. Admin only. Method to confirm.
+</ApiEndpoint>
+
+### targeting
+
+Company profile, products and personas. Endpoints for this module are to confirm and will appear in the generated reference.
+
+### infra
+
+<ApiEndpoint method="GET" path="/api/v1/infra/deliverability" title="Get deliverability (to confirm)">
+DNS check results (SPF, DKIM, DMARC, tracking CNAME), blacklist status and mailbox health. Method to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/incidents" title="List incidents (to confirm)">
+Incidents such as an engaged auto-brake or a paused mailbox. Method to confirm.
+</ApiEndpoint>
+
+### leads
+
+<ApiEndpoint method="POST" path="/api/v1/imports" title="Create lead import (to confirm)">
+Starts a CSV import with column mapping and verification. Sub-paths for mapping and status are to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/leads" title="List leads (to confirm)">
+Lists leads in the organisation. Filters are to confirm.
+</ApiEndpoint>
+
+### campaigns
+
+<ApiEndpoint method="GET" path="/api/v1/campaigns" title="List campaigns">
+Returns campaigns in the organisation, paged by cursor.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/campaigns/:id/stats" title="Get campaign stats">
+Counts for one campaign, such as sent, replied and booked.
+</ApiEndpoint>
+
+<ApiEndpoint method="POST" path="/api/v1/campaigns" title="Create campaign">
+Creates a draft campaign. It does not send anything until launched.
+</ApiEndpoint>
+
+<ApiEndpoint method="POST" path="/api/v1/campaigns/:id/launch" title="Launch campaign (to confirm)" />
+
+<ApiEndpoint method="POST" path="/api/v1/campaigns/:id/pause" title="Pause campaign (to confirm)" />
+
+<ApiEndpoint method="POST" path="/api/v1/campaigns/:id/resume" title="Resume campaign (to confirm)" />
+
+### messaging
+
+<ApiEndpoint method="GET" path="/api/v1/approvals" title="List pending approvals (to confirm)">
+Drafts waiting for review under your autonomy level. Approve, edit and reject sub-paths are to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/replies" title="List replies (to confirm)">
+Inbound replies with their classification. A reclassify sub-path is to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/handoffs" title="List handoffs (to confirm)">
+Conversations Nova has passed to a human, such as legal threats or call me requests. A take sub-path is to confirm.
+</ApiEndpoint>
+
+### bookings-ops
+
+<ApiEndpoint method="GET" path="/api/v1/bookings" title="List bookings (to confirm)">
+Booked meetings with status. Create and status update sub-paths are to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/calendars" title="List calendars and free slots (to confirm)">
+Connected rep calendars. The free slot sub-path is to confirm.
+</ApiEndpoint>
+
+<ApiEndpoint method="GET" path="/api/v1/metrics/dashboard" title="Get dashboard metrics (to confirm)">
+The figures behind the dashboard. Method to confirm.
+</ApiEndpoint>
+
+## Examples
+
+The examples below are hand-written. IDs, names and figures are fictional.
+
+### List campaigns
+
+```bash
+curl -s "https://api.247meetings.example/api/v1/campaigns" \
+  -H "Authorization: Bearer $API_TOKEN"
+```
+
+```json
+{
+  "data": [
+    {
+      "id": "cmp_01HZX4K2",
+      "name": "Fintech CFOs, Q1",
+      "status": "active",
+      "autonomyLevel": 2,
+      "personaId": "per_7Q2M",
+      "createdAt": "2026-11-02T09:14:00Z"
+    },
+    {
+      "id": "cmp_01HZY9B7",
+      "name": "Logistics ops leaders",
+      "status": "paused",
+      "autonomyLevel": 1,
+      "personaId": "per_3K8D",
+      "createdAt": "2026-10-21T13:40:00Z"
+    }
+  ],
+  "nextCursor": "eyJpZCI6ImNtcF8wMUhaWTlCNyJ9"
+}
+```
+
+### Campaign stats
+
+```bash
+curl -s "https://api.247meetings.example/api/v1/campaigns/cmp_01HZX4K2/stats" \
+  -H "Authorization: Bearer $API_TOKEN"
+```
+
+```json
+{
+  "data": {
+    "campaignId": "cmp_01HZX4K2",
+    "leads": 400,
+    "sent": 312,
+    "replied": 27,
+    "interested": 9,
+    "booked": 5,
+    "bounced": 3,
+    "optedOut": 4
+  }
+}
+```
+
+### List replies
+
+```bash
+curl -s "https://api.247meetings.example/api/v1/replies?cursor=eyJpZCI6InJwbF85MCJ9" \
+  -H "Authorization: Bearer $API_TOKEN"
+```
+
+```json
+{
+  "data": [
+    {
+      "id": "rpl_88",
+      "campaignId": "cmp_01HZX4K2",
+      "leadEmail": "dana.r@ledgerline.example",
+      "classification": "interested",
+      "action": "book",
+      "receivedAt": "2026-11-25T10:02:00Z"
+    },
+    {
+      "id": "rpl_87",
+      "campaignId": "cmp_01HZX4K2",
+      "leadEmail": "ben.c@kestrellabs.example",
+      "classification": "call_me",
+      "action": "handoff",
+      "receivedAt": "2026-11-25T09:47:00Z"
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+Field names in these examples are illustrative until the generated reference is published.

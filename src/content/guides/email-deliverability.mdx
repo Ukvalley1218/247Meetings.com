@@ -1,0 +1,246 @@
+---
+slug: email-deliverability
+---
+
+Deliverability is whether your email reaches the inbox, not just whether it was delivered. A message can be accepted by the receiving server and still land in spam, in a promotions tab or somewhere the reader will never look. For cold and sales email, where nobody is expecting you, that difference decides whether a campaign books meetings or quietly fails.
+
+This guide explains how inbox providers decide where your email goes, and what you can do about each part of that decision. It covers domain and mailbox setup, ramping up new mailboxes, list quality, bounce and complaint rates, the Gmail and Yahoo sender requirements, content habits, monitoring and recovery. It ends with a checklist you can run before every campaign.
+
+<KeyTakeaways items={[
+  'Inbox placement depends on four things: reputation, authentication, engagement and content. Reputation matters most.',
+  'Authenticate every sending domain, ramp new mailboxes up slowly and keep a daily cap on each one, permanently.',
+  'Bounces and spam complaints are the fastest way to lose reputation. Verify lists and pause sending when either rises.',
+  'Monitor continuously. A problem caught in a day costs a day; a problem caught in a month can cost the domain.',
+]} />
+
+## How inbox providers decide where your email goes
+
+No inbox provider publishes its full filtering rules, and they change often. What is well understood is the kind of evidence they weigh. Every incoming message is judged on a mix of four things.
+
+### Reputation
+
+Reputation is the provider's memory of how your past email was received. It is tracked against your sending domain, and also against the IP addresses and links in your messages. If recipients marked your email as spam, if many messages bounced, or if you suddenly sent far more than usual, your reputation drops and future messages are treated with more suspicion.
+
+Reputation matters most because it builds slowly and falls quickly. A good one takes weeks of steady, wanted email to earn. A single careless campaign to a bad list can damage it in a day.
+
+### Authentication
+
+Authentication proves you are who you say you are. SPF, DKIM and DMARC let the receiving server check that a message claiming to come from your domain was really sent with your permission and was not changed on the way. Authentication does not make email wanted, but missing or broken authentication will hold back even the best message.
+
+### Engagement
+
+Providers watch what recipients do with your email. Replies and moving a message out of spam are positive signals. Deleting without reading and, above all, clicking "report spam" are negative ones. Cold email starts at a disadvantage because nobody asked for it. That is why relevance matters so much: a message the reader actually wants to answer helps your deliverability as well as your reply rate.
+
+### Content
+
+Filters look at structure, links, the domains those links point to, attachments, images and patterns typical of spam. Content rarely rescues a poor reputation, but it can tip a borderline message either way.
+
+<Note title="Nothing guarantees the inbox">
+Anyone who promises guaranteed inbox placement is overselling. Providers make the final decision on every message. What you control is the evidence they see: clean authentication, steady volume, low complaints and relevant email.
+</Note>
+
+## Set up your domain and mailboxes
+
+Most deliverability problems are prevented, not fixed. Get the setup right before the first campaign and you remove a whole category of risk.
+
+### Authenticate every sending domain
+
+Three DNS records do the work:
+
+- **SPF** is a TXT record listing the servers allowed to send email for your domain. It has a limit of 10 DNS lookups, so a record that includes too many services can fail without anyone noticing.
+- **DKIM** adds a cryptographic signature to each message. The receiving server checks it against a public key you publish in DNS under a selector.
+- **DMARC** is a TXT record at `_dmarc.yourdomain.com`. It tells receivers what to do when checks fail (p=none, p=quarantine or p=reject) and where to send aggregate reports, using the rua tag.
+
+DMARC also checks alignment: the domain in the visible From address must match the domain that passed SPF or DKIM. For step-by-step setup, record examples and common mistakes, read the [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc).
+
+<Tip title="Start DMARC at p=none, but do not stay there forever">
+A policy of p=none lets you collect reports without affecting delivery. Once the reports show that all of your legitimate email passes, consider moving to quarantine and then reject. That protects your domain from people sending spam in your name.
+</Tip>
+
+### Use a custom tracking domain, or none
+
+If you track opens or clicks, your tracking links and pixel point to a domain. Many tools default to a shared tracking domain used by many other senders. If some of them send spam, that domain picks up a bad reputation, and your links carry it into every message.
+
+A custom tracking domain fixes this. You create a subdomain such as `track.yourdomain.com` and point it to your sending tool with a CNAME record. Your links then use your own domain, whose reputation you control.
+
+Also ask whether you need tracking at all. Open tracking is unreliable, because some inboxes load images automatically and others block them, and fewer tracking elements means a cleaner message.
+
+### Send from real mailboxes
+
+Send from real people's mailboxes on your domain, through a mainstream provider such as Google Workspace. These providers handle technical basics that receivers check, such as reverse DNS, TLS encryption and well-formed headers. Each mailbox should belong to a person who can answer replies, with a real name and signature. A sender called "Sales Team" at a no-reply address looks exactly like what it is.
+
+Some teams send cold email from a separate, similar-looking domain so that outbound problems cannot affect everyday email. That is a legitimate choice, but authenticate it fully and treat it with the same care. A secondary domain is a safety margin, not permission to send carelessly.
+
+### Ramp up new mailboxes slowly
+
+A brand-new mailbox that suddenly sends hundreds of emails a day is one of the clearest spam signals there is. Start each new or long-quiet mailbox at a small daily volume, raise it in small steps over several weeks, and hold or reduce it if bounces or complaints rise. As an example only, a team might start a new mailbox at around 10 emails a day and add a few each week until it reaches its long-term cap. The right pace depends on the domain's age and history and on how your email is received.
+
+### Keep a daily cap on every mailbox, permanently
+
+Ramping up is not a phase you finish and forget. Every mailbox should keep a daily cap for as long as it sends. If you need more volume, add mailboxes rather than pushing one harder, and spread sends across the working day instead of firing a batch at 9:00.
+
+<InlineCta title="Ramp up and cap every mailbox automatically" text="247Meetings checks your DNS records, ramps each Google Workspace mailbox up on a schedule and enforces a daily cap on every one." />
+
+## Keep your list clean and your rates low
+
+Your list is a deliverability decision, not only a targeting one. Bad addresses cause bounces, the wrong audience causes complaints, and both feed straight into your reputation.
+
+### Verify every list before you send
+
+Whatever the source of your data, verify it before the first email:
+
+- Remove addresses with invalid formats, obvious typos and duplicates.
+- Check that the remaining addresses are likely to be deliverable.
+- Decide how to treat role addresses such as info@ or sales@. They are often shared inboxes where cold email is unwelcome.
+- Be careful with catch-all domains, which accept any address and so cannot be fully verified. Send to them in smaller amounts and watch the results.
+
+Verify again before reusing older contacts. People change jobs constantly, and an address that was valid six months ago may bounce today.
+
+### Apply one suppression list everywhere
+
+Keep a single suppression list for the whole organisation and apply it to every import and every campaign. It should hold everyone who opted out, by link or by reply, every hard bounce, and whole domains you must not email, such as existing customers. A tight audience with one clear problem also keeps complaints down. Relevance is a deliverability tool.
+
+### Understand bounce and complaint rates
+
+Two numbers act as your early warning system.
+
+**Bounce rate** is the share of sent emails that could not be delivered. Hard bounces are permanent: the address does not exist or the domain is gone. Soft bounces are temporary, such as a full mailbox. Hard bounces always go on the suppression list, and a rising hard bounce rate almost always points to a bad or stale list.
+
+**Complaint rate**, often called spam rate, is the share of recipients who mark your email as spam. This is the number providers care about most. Google's guidance for senders is to keep the spam rate reported in Postmaster Tools below 0.1% and never let it reach 0.3%. That is very little room: 0.3% is three complaints in every thousand emails.
+
+Some bounces are a different kind of warning. If messages bounce with errors that mention policy, reputation, spam or blocking, the receiver is refusing your email because of who you are, not because the address is bad. Treat these as an emergency. For more on both numbers, read [bounce rate and complaint rate explained](/blog/bounce-rate-and-complaint-rate).
+
+### Set limits, and stop when you cross them
+
+Decide your limits before a campaign starts, not when you notice a problem. As an example, a team might pause a mailbox automatically if its hard bounce rate goes above 2% on any day, and pause all sending if the complaint rate rises above 0.1%. Pick numbers that suit you, write them down and enforce them every time.
+
+### What to do when your rates rise
+
+When bounces or complaints climb, work through these steps in order:
+
+1. **Pause.** Stop sending from the affected mailboxes, or from the whole domain if the problem is widespread. A day's pause costs very little.
+2. **Find the source.** Check which campaign, list or import the problems came from. It is usually one list or one segment.
+3. **Clean the list.** Remove the problem segment, re-verify the rest and add every bounce to the suppression list.
+4. **Check the message.** If complaints rose, ask whether the audience was right, whether the email was relevant and whether the opt-out was easy to find.
+5. **Restart slowly.** Resume at lower volume with your cleanest list, and increase only once rates are back to normal.
+
+Never respond to a deliverability problem by sending more.
+
+## Meet the Gmail and Yahoo sender requirements
+
+In 2023, Google and Yahoo announced new requirements for anyone sending email to their users, with enforcement starting in February 2024. They are now the baseline for anyone sending at volume. You can read them in full in [Google's email sender guidelines](https://support.google.com/a/answer/81126) and on [Yahoo's sender hub](https://senders.yahooinc.com/).
+
+### For all senders
+
+- Authenticate your email with SPF or DKIM.
+- Keep spam rates below 0.1%, never reaching 0.3%.
+- Use valid forward and reverse DNS for your sending servers, and send over TLS.
+- Format messages to internet standards, and do not impersonate Gmail in your From header.
+
+If you send from Google Workspace, the server-level points are handled for you. Authentication and spam rate are yours to manage.
+
+### For bulk senders
+
+Google defines bulk senders as those sending around 5,000 or more messages a day to Gmail accounts, and has said that a domain which reaches that level is treated as a bulk sender from then on. Bulk senders must also:
+
+- Set up SPF, DKIM and DMARC, with at least a p=none DMARC policy.
+- Align the From domain with the domain that passes SPF or DKIM.
+- Support one-click unsubscribe for marketing and promotional messages, using the List-Unsubscribe header with the one-click method defined in RFC 8058.
+- Honour unsubscribe requests within 2 days.
+
+Most cold email programmes send well under that threshold. Meet the bulk requirements anyway: they are good practice and cheap to put in place. For a plain-English summary, see [the Gmail and Yahoo bulk sender rules](/blog/gmail-yahoo-bulk-sender-rules).
+
+### Legal requirements sit alongside these
+
+In the US, CAN-SPAM requires honest headers and subject lines, identifying the message as an ad where that applies, a valid postal address, a clear opt-out and honouring opt-outs within 10 business days. In the EU and UK, GDPR applies with ePrivacy rules (PECR in the UK), and rules for B2B email differ by country, some requiring prior consent.
+
+<Note title="Not legal advice">
+This section is general information. Check the rules that apply to your business, and to the countries your leads are in, with a qualified legal advisor.
+</Note>
+
+## Write and format email that filters trust
+
+Content is the smallest of the four factors, but these habits help, and they also tend to make cold email read better.
+
+### Write like a person
+
+- **Plain text or very light formatting.** Cold email that looks like a newsletter is judged like one.
+- **Short.** A few sentences that fit on a phone screen.
+- **No images or attachments in first emails.** They look promotional and can trigger filters. Share files once someone has replied.
+- **Few or no links.** One at most in a first email, ideally none. Avoid link shorteners, which spammers often abuse.
+- **Consistent domains.** Links, tracking and the From address should use domains you own.
+
+Avoid what filters and readers both dislike: all capitals, strings of exclamation marks, "Re:" on a message that is not a reply, misleading subject lines and false urgency.
+
+<EmailExample subject="Late deliveries across your regional depots" from="Victor N. at Brightway Logistics" to="Priya S., Operations Director">
+
+Hi Priya,
+
+Teams running several regional depots often hear about late deliveries from the customer, not the driver. Brightway shows each delay as it happens, so your team can call ahead instead of apologising afterwards.
+
+Would a short call next week be useful, to see if it fits how your depots work?
+
+Victor
+
+</EmailExample>
+
+No images, links, formatting or urgency. It reads like one person writing to another.
+
+### Make opting out easy
+
+An easy opt-out reduces spam complaints. A reader who cannot find one will often click "report spam" instead, which hurts you far more than losing one contact. Include a List-Unsubscribe header, a short plain-language opt-out line and your postal address in the footer. Then honour every request, whether it comes through the link or as a reply saying "please remove me".
+
+### Thread and time your follow-ups
+
+Send follow-ups as real replies in the same thread, with the same subject. Stop every sequence the moment the lead replies, including out-of-office replies. Send on weekdays, in the recipient's working hours and time zone, with natural gaps between messages. A mailbox that sends dozens of emails in the same second each morning does not look like a person.
+
+## Monitor your reputation and recover from problems
+
+Lists age, volumes change and filters adjust. Monitoring catches problems while they are small.
+
+### Google Postmaster Tools
+
+Google Postmaster Tools is a free service that shows how Gmail sees email from your domain. After you verify the domain with a DNS record, it reports data such as your spam rate, authentication results and whether you meet the sender requirements. The dashboards have changed over time, so check what the current version offers.
+
+Data only appears once you send enough email to Gmail users each day, so low-volume senders may see little, and it covers Gmail only. It is still the most direct view of the spam rate that Google's guidance refers to, so set it up for every sending domain.
+
+### Blacklists
+
+Blacklists, also called blocklists, are lists of domains and IP addresses linked to spam. Some receivers check them before accepting email. Check your sending domains, and any domains in your links, on a regular schedule and after any spike in bounces. You can run a quick check with our [deliverability checker](/tools/deliverability-checker).
+
+If you are listed, find out why before you request removal. Most reputable lists explain their criteria and offer a delisting process. Fix the cause first, or you will simply be listed again.
+
+### Your own numbers
+
+Track bounce rate per mailbox and campaign, and watch reply rate: a sudden drop with no change to copy or audience can mean you have started landing in spam.
+
+### Recovering from a reputation problem
+
+If your reputation has taken a hit, recovery follows the same pattern every time:
+
+1. **Stop the damage.** Pause the campaigns and mailboxes involved.
+2. **Diagnose.** Confirm that SPF, DKIM and DMARC pass and align. Check blacklists. Find the list, segment or message that caused the problem.
+3. **Fix the cause.** Remove bad data, suppress bounces and complainers, tighten targeting and simplify the message.
+4. **Rebuild slowly.** Restart at a fraction of your previous volume, to your most relevant and freshest contacts, and increase gradually, as you would for a new mailbox.
+5. **Watch closely.** Check rates daily until they are stable.
+
+Recovery takes weeks, not days, and there is no shortcut. Moving to a fresh domain without fixing the cause just moves the problem.
+## Deliverability checklist
+
+Run through this before every campaign.
+
+1. SPF, DKIM and DMARC pass and align for every sending domain, and SPF stays within 10 lookups.
+2. Tracking uses a custom tracking domain with a working CNAME, or is off.
+3. Every mailbox belongs to a real person and has a ramp-up plan and a permanent daily cap.
+4. The list is verified, de-duplicated and checked against your suppression list.
+5. Bounce and complaint limits are written down and pause sending when crossed.
+6. Your spam rate stays below 0.1%, well away from 0.3%.
+7. Messages include a one-click List-Unsubscribe header, a visible opt-out and a postal address.
+8. Opt-outs are honoured quickly, and you have checked the legal rules for your leads' countries.
+9. First emails are short and plain, with honest subject lines and few or no links.
+10. Follow-ups thread in the same conversation and stop on reply.
+11. Postmaster Tools and blacklist checks are in place, and you review your rates weekly.
+
+## How 247Meetings helps
+
+247Meetings builds these habits into how Nova sends. It sends through your Google Workspace mailboxes, ramps each one up on a schedule with a daily cap, and sends on weekdays between 9:00 and 17:00 in each lead's time zone with natural spacing. It checks your SPF, DKIM, DMARC and tracking CNAME records, runs blacklist checks, lints every draft for spam patterns, applies your suppression list and adds a List-Unsubscribe header, unsubscribe link and postal address. If bounce or complaint rates cross your limits, it pauses the mailbox or applies an organisation-wide auto-brake: see [deliverability guardrails](/features/deliverability-guardrails) and [mailbox ramp-up](/features/mailbox-warmup). None of this guarantees the inbox, but the basics in this guide happen every time, without anyone having to remember them.

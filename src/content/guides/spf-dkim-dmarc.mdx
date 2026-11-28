@@ -1,0 +1,263 @@
+---
+slug: spf-dkim-dmarc
+---
+
+SPF, DKIM and DMARC sound like something only your IT team should worry about. They are not. If you run sales or operations and your team sends email to prospects, these three DNS records decide whether that email is trusted, filtered or rejected before anyone reads a word of it.
+
+This guide explains each one in plain language: what it does, what the record looks like, how they fit together and the mistakes that quietly break them. You do not need to be technical to follow it. You will, however, come away knowing exactly what to ask whoever manages your domain, and how to check the answer yourself.
+
+<KeyTakeaways items={[
+  'SPF lists who may send for your domain, DKIM signs each email, and DMARC tells inboxes what to do when the checks fail.',
+  'Each domain gets one SPF record, and that record must stay within 10 DNS lookups.',
+  'Roll DMARC out in stages: start at p=none, read the reports, then move to quarantine and finally reject.',
+  'Check every domain you send from, including any custom tracking domain, before each new campaign.',
+]} />
+
+## Why email authentication exists
+
+Email was designed decades ago, when the people on the network mostly knew each other. The original standards let anyone put any address in the From line. Nothing stopped a stranger from sending a message that claimed to come from your company.
+
+That weakness is called **spoofing**, and it is the basis of most phishing. A fake invoice "from" a supplier, a password reset "from" a bank, a payment request "from" the finance director: all of them rely on the receiving server being unable to tell a real sender from a fake one.
+
+SPF, DKIM and DMARC were added on top of email to close that gap. Each answers a different question:
+
+- **SPF**: is this server allowed to send email for this domain?
+- **DKIM**: was this email signed by the domain, and has it been changed since?
+- **DMARC**: do those checks match the domain in the visible From address, and what should happen if they do not?
+
+For senders, this is no longer optional. Since February 2024, Gmail and Yahoo require everyone who sends to their users to authenticate with SPF or DKIM, and bulk senders (Google describes this as around 5,000 or more messages a day to Gmail accounts) must have SPF, DKIM and DMARC in place, with alignment. Our post on the [Gmail and Yahoo bulk sender rules](/blog/gmail-yahoo-bulk-sender-rules) covers those requirements in more detail.
+
+Even well below that threshold, an unauthenticated cold email starts at a disadvantage it rarely recovers from.
+
+## SPF: the list of who may send
+
+SPF stands for Sender Policy Framework. It is a single TXT record in your domain's DNS that lists the servers and services allowed to send email on your domain's behalf.
+
+When a receiving server gets an email, it looks at the domain used in the technical "envelope" sender (often called the Return-Path), fetches that domain's SPF record and checks whether the sending server is on the list.
+
+### What an SPF record looks like
+
+Here is a generic example for a company that sends through one email provider and one other service:
+
+`v=spf1 include:_spf.example.net include:mail.example.org ~all`
+
+Read from left to right:
+
+- `v=spf1` says this is an SPF record. Every SPF record starts this way.
+- `include:_spf.example.net` means "also trust every server listed in this other domain's SPF record". Email providers and sending services publish their own SPF records so that you can include them rather than listing their servers by hand.
+- `include:mail.example.org` adds a second sending service in the same way.
+- `~all` is the ending that says what to do with everything not listed.
+
+You may also see `ip4:` or `ip6:` entries listing specific server addresses, but most teams only need `include:` entries for the services they use.
+
+### ~all versus -all
+
+The ending matters more than it looks:
+
+- `~all` is a **softfail**: mail from unlisted servers is suspicious, but should not be rejected on SPF alone.
+- `-all` is a **hardfail**: mail from unlisted servers is not authorised.
+- `?all` is neutral and gives no real protection. Avoid it.
+- `+all` authorises the entire internet to send as you. Never use it.
+
+Both `~all` and `-all` are common and reasonable. Once DMARC is in place, DMARC does most of the enforcement work, so many organisations keep `~all` to avoid problems with legitimate mail that is forwarded. What matters most is that the list itself is complete and accurate.
+
+### The 10-lookup limit
+
+Every `include:`, `a`, `mx` and a few other mechanisms make the receiving server do a DNS lookup. Includes can contain further includes, and those count too. The SPF standard caps the total at **10 DNS lookups**. Go over it and SPF returns an error, which receiving servers usually treat as a fail.
+
+This is a common hidden problem. Each new tool your company adds asks for its include, nobody removes old ones, and one day the record quietly breaks.
+
+### One SPF record per domain
+
+A domain must have **exactly one** SPF record. If you publish two TXT records that both start with `v=spf1`, the result is an error and SPF fails for everything. When a new service asks you to "add an SPF record", what it really means is: add its include to your existing record.
+
+<InlineCta title="Check your domain before you send" text="247Meetings checks SPF, DKIM, DMARC and your tracking CNAME on every sending domain, and watches for blacklist listings." />
+
+## DKIM: a signature on every email
+
+DKIM stands for DomainKeys Identified Mail. Where SPF checks the server, DKIM checks the message itself. It attaches a cryptographic signature to every email you send, and the receiving server verifies that signature using a key published in your DNS.
+
+### How signing works, conceptually
+
+DKIM uses a pair of keys:
+
+- A **private key**, kept secret by your email provider. It is used to sign outgoing mail.
+- A **public key**, published in your DNS. Anyone can use it to check the signature, but nobody can use it to create one.
+
+When your provider sends an email, it takes certain parts of the message (key headers such as From and Subject, plus the body), produces a signature from them with the private key and adds it to the email as a header. The receiving server fetches your public key, checks the signature and learns two things: the email was signed by someone holding your domain's private key, and the signed parts have not been changed on the way.
+
+That second point is useful. Unlike SPF, a DKIM signature usually survives when an email is forwarded, because it travels with the message rather than depending on which server delivered it.
+
+### Selectors and the public key in DNS
+
+A domain can have several DKIM keys at once, for example one for your main email provider and one for a newsletter tool. Each key has a name called a **selector**, and the public key lives at a DNS name built from it:
+
+`selector._domainkey.example.com`
+
+So if the selector is `s1`, the receiving server looks up `s1._domainkey.example.com`. The record itself is a TXT record that looks something like this, with the key shortened here:
+
+`v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...`
+
+The `p=` part is the public key. You never type it yourself: your email provider generates it and gives you the full value to paste into DNS. The selector used for each email appears in the signature header, so the receiving server always knows which key to fetch.
+
+### Key length and key rotation
+
+Use a 2048-bit key where your DNS host supports it. Shorter 1024-bit keys still work but are considered weaker.
+
+Like any password, a DKIM key should be changed from time to time, and immediately if you think it has been exposed. The safe way to rotate is:
+
+1. Generate a new key with a **new selector**.
+2. Publish the new public key in DNS and wait for it to be visible.
+3. Switch signing to the new key.
+4. Leave the old public key in DNS for a while, so mail signed shortly before the switch still verifies.
+5. Remove the old record.
+
+Because selectors differ, old and new keys can coexist, so mail is never unsigned.
+
+## DMARC: the policy that ties it together
+
+DMARC stands for Domain-based Message Authentication, Reporting and Conformance. It does two jobs that SPF and DKIM cannot do on their own: it connects their results to the address people actually see, and it tells receiving servers what to do when things fail.
+
+A DMARC record is a TXT record published at `_dmarc` on your domain, for example `_dmarc.example.com`. A simple one looks like this:
+
+`v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com`
+
+### Alignment: the part people miss
+
+SPF checks the envelope sender domain. DKIM checks the domain named in the signature. Neither one, on its own, checks the From address your recipient sees. A spoofer could pass SPF with their own domain while showing your domain in the From line.
+
+DMARC fixes this with **alignment**. For an email to pass DMARC, at least one of these must be true:
+
+- SPF passes, **and** the envelope sender domain matches the visible From domain.
+- DKIM passes, **and** the signing domain matches the visible From domain.
+
+By default, DMARC uses relaxed alignment, which means subdomains count as a match: mail signed by `mail.example.com` aligns with a From address at `example.com`. Strict alignment, set with `adkim=s` or `aspf=s`, requires an exact match. Most teams stay with relaxed.
+
+This is why an email can pass SPF and DKIM and still fail DMARC. If a sending service signs your mail with its own domain rather than yours, the checks pass but nothing aligns.
+
+### The three policies
+
+The `p=` tag sets your policy:
+
+- `p=none`: take no action, just send me reports. This is monitoring mode.
+- `p=quarantine`: treat failing mail as suspicious, which usually means the spam folder.
+- `p=reject`: refuse failing mail outright.
+
+Optional extras include `sp=`, a separate policy for subdomains, and `pct=`, which applies the policy to only part of the failing mail while you test, for example `pct=25`.
+
+### Reports with rua
+
+The `rua=` tag gives an address where receiving servers send **aggregate reports**. These are usually daily summaries, in XML, listing which servers sent mail claiming to be your domain, how many messages and whether they passed SPF, DKIM and alignment.
+
+Most teams send them to a DMARC reporting tool, since the raw files are hard to read. Every legitimate service should show up as passing. Anything failing is either a service you forgot to set up or someone pretending to be you.
+
+### A safe rollout from none to reject
+
+Moving straight to reject is the classic way to block your own invoices, password resets and sales emails. A safer path:
+
+1. **Start at** `p=none` **with reporting.** Publish the record and collect reports for at least two to four weeks.
+2. **Find every sender.** Use the reports to list every service sending as your domain. Fix SPF and DKIM for each legitimate one until it passes with alignment.
+3. **Move to quarantine, gradually if you like.** Change the policy to `p=quarantine`. Some teams start with a partial `pct=` value and raise it over a few weeks.
+4. **Watch for surprises.** Keep reading reports. A failing legitimate source shows up as a pattern, not a one-off.
+5. **Move to** `p=reject` once reports are consistently clean and you are confident every legitimate source passes.
+
+There is no prize for speed. A domain at `p=none` with correct, aligned SPF and DKIM already meets the basic bulk sender requirement.
+
+## Putting it together on Google Workspace
+
+### How the three work together
+
+Think of a courier delivering a parcel to an office:
+
+- **SPF** is the list of approved couriers at the front desk.
+- **DKIM** is a tamper-proof seal on the parcel itself.
+- **DMARC** is the office rule that says the seal or the courier must match the company named on the label, and what to do with parcels that fail.
+
+Each one alone has gaps. SPF breaks when mail is forwarded, DKIM alone does not check the From address, and DMARC has nothing to judge without the other two. Together, they show that an email really is from the domain it claims.
+
+Aim for both SPF and DKIM to pass and align, so that one can cover for the other.
+
+### Google Workspace, step by step
+
+If your team sends from Google Workspace mailboxes, the setup follows the same pattern as any provider. The exact screens change from time to time, so follow Google's own Workspace Admin Help for the current steps. In general terms:
+
+1. **SPF.** Add Google's include to your single SPF record. Google's help documentation gives the current value, which at the time of writing is `include:_spf.google.com`. If you already have an SPF record for other services, add the include to it rather than creating a second record.
+2. **DKIM.** In the Google Admin console, generate a DKIM key for your domain. Google's default selector is commonly `google`, so the record goes at `google._domainkey.example.com`. Paste the value Google gives you into a TXT record, wait for DNS to update, then return to the Admin console and start authentication. Until you do that last step, Google does not sign your mail with the new key.
+3. **DMARC.** Publish a TXT record at `_dmarc.example.com` starting at `p=none` with an rua address, then follow the rollout above.
+
+Remember that every other service sending as your domain needs the same care: its include in your SPF record and its own DKIM key, usually with its own selector. For more on setting up mailboxes, see the [Google Workspace integration](/integrations/google-workspace) page.
+
+### Your custom tracking domain
+
+If you track opens or clicks, links in your emails are rewritten to pass through a tracking domain. By default, that is often a domain shared by many senders. If one of them misbehaves, the shared domain's reputation suffers, and your links with it.
+
+A **custom tracking domain** fixes this by using a subdomain of your own, for example `track.example.com`. You set it up with a **CNAME record**, which simply says "this name points to that one":
+
+`track.example.com` CNAME pointing to the host your tracking provider gives you
+
+The CNAME is not part of SPF, DKIM or DMARC, but it belongs on the same checklist. A missing or mistyped CNAME means broken links in your emails, and links that point to a domain unrelated to your From address can look suspicious to filters. Our [tracking feature](/features/tracking) page explains how open and click tracking can be switched on or off.
+
+## Common mistakes
+
+Most authentication problems come from a short list of avoidable mistakes.
+
+### Publishing more than one SPF record
+
+A new tool asks you to "add this SPF record", and someone adds a second `v=spf1` TXT record alongside the existing one. Both are now invalid. Always merge new includes into the one record you already have.
+
+### Going over 10 lookups
+
+Years of added tools push the record past the 10-lookup limit, and SPF starts failing everywhere. Review the record whenever you add or retire a service, remove includes for tools you no longer use, and check the lookup count with a checker after every change.
+
+### Forgetting a sending service
+
+Your main email provider is set up perfectly, but the billing system, help desk or marketing tool sends as your domain with no SPF entry and no DKIM key. Under `p=none` this goes unnoticed. Under `p=reject` those emails vanish. DMARC reports are how you find these before they hurt.
+
+### Jumping straight to reject
+
+It is tempting to set `p=reject` on day one for maximum protection. Without weeks of reports first, you risk blocking legitimate mail, and the people affected rarely tell you. They just never receive the email.
+
+### Forgetting other domains
+
+Many teams send cold email from a second domain to protect their main one. Every domain you send from needs its own SPF, DKIM and DMARC. Domains you own but never send from should also have protection, such as an SPF record of `v=spf1 -all` and a DMARC policy of reject, so they cannot be spoofed.
+
+<Note title="DNS changes take time">
+Changes to DNS can take anything from a few minutes to a day or more to be visible everywhere. Wait, then check again before assuming a change has failed.
+</Note>
+
+## How to check your records
+
+You do not need command-line tools to check your setup.
+
+### Use a checker
+
+Our free [deliverability checker](/tools/deliverability-checker) looks up a domain's SPF, DKIM and DMARC records and tells you whether they are present and well-formed. Run it for every domain you send from, and again after any DNS change.
+
+For DKIM, you need to know the selector, since checkers cannot always guess it. For Google Workspace it is commonly `google`. For other services, check their setup instructions.
+
+### Check a real email
+
+The most reliable test is a real message. Send an email from your mailbox to a personal Gmail account, open it and use "Show original". Gmail shows whether SPF, DKIM and DMARC passed for that specific message. If all three say PASS, your setup works for that sender.
+
+Repeat this for each service that sends as your domain. A pass from your main mailbox tells you nothing about your billing system.
+
+Authentication is not a one-off job. Recheck before every new campaign and after any DNS change. For the wider picture of reputation, volume and complaints, see our [email deliverability guide](/guides/email-deliverability).
+
+### A checklist for every sending domain
+
+1. There is exactly one SPF record, starting with `v=spf1`.
+2. The SPF record includes every service that sends as the domain, and nothing you no longer use.
+3. The SPF record stays within 10 DNS lookups and ends in `~all` or `-all`.
+4. DKIM is set up for each sending service, with its own selector, and signing is switched on.
+5. DKIM keys are 2048-bit where supported, with a plan to rotate them.
+6. A DMARC record exists at `_dmarc`, with an rua address that someone or something reads.
+7. Reports show every legitimate source passing with alignment.
+8. The DMARC policy is moving, step by step, from none towards quarantine and reject.
+9. Any custom tracking domain has a correct CNAME.
+10. A real test email shows PASS for SPF, DKIM and DMARC.
+
+## What 247Meetings checks
+
+247Meetings checks SPF, DKIM, DMARC and your tracking CNAME on every sending domain connected to your account, and checks those domains against blacklists. If something is missing or broken, you see it before Nova sends, not after replies dry up.
+
+Those checks sit alongside the rest of our [deliverability guardrails](/features/deliverability-guardrails): ramp-up schedules and daily caps for each Google Workspace mailbox, an auto-brake if bounce or complaint rates climb and automatic pausing for a mailbox in trouble. Authentication gives your emails a fair chance at the inbox. It does not guarantee placement, and nothing honestly can, but without it every other effort starts from behind.

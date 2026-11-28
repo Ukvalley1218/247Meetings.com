@@ -1,0 +1,76 @@
+---
+slug: status
+---
+
+This page explains where to find the live status of 247Meetings, what we monitor, how we tell you about incidents and how to report a problem. It does not show live status itself.
+
+## Live status
+
+Live system status is published on our external status page: [status page URL]. The status page is hosted separately from 247Meetings, so it stays reachable even if the app is having trouble.
+
+On the status page you can see the current state of each component, any incident in progress, scheduled maintenance and the history of past incidents. You can also subscribe to updates there (subscription options to confirm).
+
+<Note title="Status page address">
+The status page address is still to be confirmed. Until it is published, contact us through the contact page if you think something is wrong.
+</Note>
+
+## What we monitor
+
+Status is reported separately for each part of the service, so a problem in one area is clear without suggesting the whole product is down.
+
+| Component | What it covers |
+|---|---|
+| App | The dashboard: logging in, campaigns, approvals, the activity feed and settings |
+| Sending | Nova sending first emails and follow-ups through your Google Workspace mailboxes |
+| Reply processing | Reading new replies, classifying them and drafting or sending answers |
+| Booking | Finding free slots on Google Calendar, booking meetings with a Meet link, and reminders |
+| API | The REST API under `/api/v1` |
+
+### What a sending problem looks like
+
+If sending is degraded, emails due to go out may be delayed. Nova still respects send windows, ramp-up caps and daily limits once it catches up, so a delay does not lead to a burst of sends outside the normal rules.
+
+### Problems outside 247Meetings
+
+Some issues start with a provider we depend on, such as Google Workspace, Gmail or Google Calendar. If one of these is having trouble, we say so on our status page when it affects 247Meetings. You can also check Google's own Workspace status dashboard.
+
+## Status page or your own account?
+
+The status page covers the service as a whole. Some problems are specific to your organisation and will not appear there, because the service is working as designed:
+
+- **The org-wide auto-brake is engaged.** Sending stops when bounce or complaint rates rise too far. This is a safety rule, not an outage. Check the incidents view in the app.
+- **A mailbox is auto-paused.** One mailbox has been paused to protect your domain.
+- **A DNS check is failing.** SPF, DKIM, DMARC or your tracking CNAME needs attention.
+- **The Workspace connection has changed.** For example, domain-wide delegation was removed or a mailbox was suspended.
+- **Your API token was revoked.** Requests return 401. See [Authentication](/docs/authentication).
+
+If you are unsure which applies, check the incidents view and activity feed in the app first, then the status page.
+
+## How we communicate incidents
+
+When an incident affects the service, we plan to:
+
+1. **Acknowledge it** on the status page with the affected components.
+2. **Update it** as we learn more, with what is affected and what you might see.
+3. **Mark it resolved** once service is back to normal.
+4. **Follow up** on significant incidents with a short summary of what happened and what we are changing.
+
+For incidents that affect your organisation directly, such as delayed sends or replies processed late, we may also contact your organisation admins. The exact notification channels are to confirm.
+
+<Tip title="Subscribe your team">
+Subscribe a shared team address or channel to status updates rather than one person, so the right people hear about incidents even when someone is away.
+</Tip>
+
+## Reporting a problem
+
+If something is not working and you do not see it on the status page, please tell us through the [contact page](/contact). To help us find the cause quickly, include:
+
+- Your organisation name and the email address you log in with.
+- What you were doing and what you expected to happen.
+- When it started, with your time zone.
+- Any error message, and for API problems the request method, path, HTTP status and the error `code` from the response.
+- Screenshots, if they help.
+
+Please do not include passwords, API tokens or full email contents from your leads.
+
+For questions about how to use the API while you wait, see the [API reference](/docs/api) or the [docs home](/docs).

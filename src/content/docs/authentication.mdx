@@ -1,0 +1,120 @@
+---
+slug: authentication
+---
+
+Every request to the 247Meetings API is authenticated with a bearer token. Tokens are JSON Web Tokens (JWTs) scoped to a single organisation, and they carry only the access you grant them. This page explains how to send a token, how scoping works, how to keep tokens safe and what the authentication errors mean.
+
+## Sending a token
+
+Put the token in the `Authorization` header with the `Bearer` scheme on every request:
+
+```http
+GET /api/v1/campaigns HTTP/1.1
+Host: api.247meetings.example
+Authorization: Bearer YOUR_TOKEN
+```
+
+With curl:
+
+```bash
+curl -s https://api.247meetings.example/api/v1/campaigns \
+  -H "Authorization: Bearer $API_TOKEN"
+```
+
+The host is a placeholder; use the base URL shown in your organisation settings. Always call the API over HTTPS. Do not put tokens in query strings, where they can end up in logs and browser history.
+
+## Organisation-scoped tokens
+
+A token belongs to exactly one organisation. Every request made with it is limited to that organisation's data: its campaigns, leads, replies, bookings, mailboxes and settings. There is no way for a token to read or change another organisation's data, even if you know an ID from it.
+
+If you work across several organisations, for example as an agency, use a separate token for each one and keep track of which is which. A request for a resource that belongs to a different organisation is refused (the exact status code is to confirm).
+
+### Where tokens come from
+
+You create and manage tokens from your organisation settings (exact location and token types to confirm). Until that is finalised, treat any token you are given as a credential with the access of the person or integration it was issued for.
+
+## Least privilege and scopes
+
+Give each token only the access its job needs. A reporting script that reads dashboard metrics does not need permission to launch campaigns or change the autonomy level.
+
+Tokens are designed to carry scopes that limit what they can do. The exact scope names are to confirm. Expect them to follow the shape of the API, for example separate read and write access for campaigns, leads, messaging and bookings, with admin actions such as changing the autonomy level or releasing the auto-brake kept apart.
+
+Some rules apply whatever a token's scopes are:
+
+- **Product rules still apply.** A token cannot send to an address on the suppression list, skip ramp-up caps or send windows, or send while the org-wide auto-brake is engaged.
+- **Autonomy still applies.** Actions that would need human review in the app at your autonomy level still need it through the API.
+- **Admin actions need an admin.** Changing organisation settings and the autonomy level is limited to admin access.
+
+<Tip title="One token per integration">
+Create a separate token for each script, service or AI assistant. If one is leaked or misbehaves, you can revoke it without breaking everything else, and the activity feed shows which integration did what.
+</Tip>
+
+## Keeping tokens secret
+
+A token is as powerful as a password for the access it carries. Handle it the same way.
+
+- Store tokens in environment variables or a secrets manager, not in source code.
+- Never commit tokens to version control. If one is committed, revoke it, even if you delete the commit afterwards.
+- Do not paste tokens into tickets, chat messages or support requests. You never need to share a full token with support.
+- Do not use API tokens in browser code or mobile apps, where anyone can read them. Call the API from your own server instead.
+- Restrict who on your team can create tokens.
+
+## Rotating and revoking tokens
+
+Rotate tokens on a regular schedule and whenever someone with access to them leaves the team. A safe rotation looks like this:
+
+1. Create a new token with the same access.
+2. Update your integration to use the new token.
+3. Confirm requests succeed with the new token.
+4. Revoke the old token.
+
+Revoke a token straight away if you think it has been exposed. Requests made with a revoked token fail with a 401. Whether tokens also have a fixed expiry, and how long it is, is to confirm. Build your integration so that it handles a 401 by alerting someone rather than retrying forever.
+
+## Authentication errors: 401 and 403
+
+Both errors use the standard error envelope with an `error` object containing a `code`, a `message` and optional `details`. The codes below are examples; the final list is to confirm.
+
+### 401 Unauthorized
+
+The API could not identify you. Common causes:
+
+- The `Authorization` header is missing or malformed.
+- The token is wrong, expired or revoked.
+
+```json
+{
+  "error": {
+    "code": "unauthorized",
+    "message": "Missing or invalid bearer token"
+  }
+}
+```
+
+Fix: check the header format, then check whether the token has been revoked or replaced.
+
+### 403 Forbidden
+
+The API knows who you are, but the token is not allowed to do this. Common causes:
+
+- The token lacks the scope for this action, such as write access to campaigns.
+- The action needs admin access.
+
+```json
+{
+  "error": {
+    "code": "forbidden",
+    "message": "Token does not have permission for this action",
+    "details": { "required": "campaigns:write" }
+  }
+}
+```
+
+The scope name in `details` above is illustrative. Fix: use a token with the right access, or ask an admin to make the change. Do not respond to a 403 by retrying.
+
+## Two-factor authentication for dashboard logins
+
+API tokens are for code. People log in to the dashboard with their own accounts, and those accounts support two-factor authentication using an authenticator app (TOTP), with backup codes for when you lose access to your device.
+
+We recommend that every user, and every admin in particular, turns on 2FA. Admins can change autonomy levels, release the auto-brake and manage who has access, so their accounts deserve the most protection. Roles let you limit what each team member can do in the dashboard in the same way scopes limit tokens.
+
+If you suspect a token or an account has been compromised, revoke the token, reset the account's password and [contact us](/contact).

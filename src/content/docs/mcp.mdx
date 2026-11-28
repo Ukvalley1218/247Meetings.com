@@ -1,0 +1,102 @@
+---
+slug: mcp
+---
+
+<Note title="Early access: not available yet">
+The 247Meetings MCP server is not available yet. This page describes planned behaviour, and tool names, security details and setup may change before release. To hear when it opens, join the waitlist on the MCP and AI Connect page at /features/mcp-ai-connect.
+</Note>
+
+The planned 247Meetings MCP server will let an AI assistant operate your account in plain language. Instead of clicking through the dashboard, you could ask your assistant to show yesterday's replies that need a human, launch a campaign at a chosen autonomy level or approve a batch of drafts, and it would carry out the request through 247Meetings on your behalf.
+
+[Join the waitlist](/features/mcp-ai-connect) to get early access.
+
+## What MCP is
+
+The Model Context Protocol (MCP) is an open protocol that lets AI assistants connect to outside tools and data in a standard way. A service publishes an MCP server that describes a set of tools, each with a name, a description and typed inputs. Any AI client that supports MCP can discover those tools, decide when to call them and show you the results.
+
+For 247Meetings, that means one connection works with any MCP-capable assistant or custom agent you choose. You do not need a separate plugin for each one.
+
+## How it fits together
+
+<McpDiagram />
+
+The planned flow has four parts:
+
+1. **AI client.** Your assistant or agent. It turns your request into tool calls.
+2. **MCP server.** Run by 247Meetings. It exposes the tools, checks the token and permissions, and translates each tool call into REST API requests.
+3. **247Meetings API.** The same REST API described in the [API reference](/docs/api), under `/api/v1` with organisation-scoped tokens.
+4. **Nova worker.** The AI agent that does the sending, reply handling and booking in the background, under the same rules as always.
+
+Because the MCP server wraps the existing API, it cannot do anything the API itself does not allow. Ramp-up caps, send windows, the suppression list and the auto-brake all still apply.
+
+## Planned tools
+
+These are the tools we plan to expose. Names and groupings may change.
+
+| Tool | Wraps | Type |
+|---|---|---|
+| `list_campaigns`, `get_campaign_stats` | `GET /campaigns`, `/campaigns/:id/stats` | Read |
+| `create_campaign`, `launch_campaign`, `pause_campaign`, `resume_campaign` | `/campaigns` routes | Write |
+| `import_leads`, `list_leads` | `/imports` routes, `/leads` | Write and read |
+| `list_pending_approvals`, `approve_draft`, `edit_draft`, `reject_draft` | `/approvals` routes | Write |
+| `list_replies`, `reclassify_reply`, `list_handoffs`, `take_handoff` | `/replies` and `/handoffs` routes | Read and write |
+| `find_free_slots`, `book_meeting`, `list_bookings`, `update_booking_status` | `/bookings` routes, `/calendars` | Write |
+| `get_dashboard`, `get_deliverability`, `list_incidents` | `/metrics/dashboard`, `/infra/deliverability`, `/incidents` | Read |
+| `set_autonomy_level`, `engage_or_release_brake` | `/approvals/autonomy`, `/org/settings` | Write (admin) |
+
+Paths are relative to `/api/v1`. See the [MCP recipes](/docs/mcp-recipes) page for example prompts and the tools each would use.
+
+## Security model
+
+Letting an AI assistant act on your outbound email needs clear limits. The planned design rests on five rules.
+
+### Organisation-scoped tokens
+
+The MCP server authenticates with the same kind of organisation-scoped token as the REST API. A token only ever sees one organisation, and you can give the assistant a token with only the access it needs. A read-only token is enough for reporting questions. See [Authentication](/docs/authentication).
+
+### Read tools are safe by default
+
+Read tools such as `list_campaigns`, `list_replies` and `get_deliverability` do not change anything. They are the planned default for a new connection.
+
+### Write tools follow your autonomy level and ask for confirmation
+
+Write tools are gated by your organisation's [autonomy level](/features/autonomy-levels). If your level means a first email needs human review in the app, it still needs review when the request comes from an assistant. Write tools are also designed to require confirmation, so the assistant shows you what it is about to do, such as launching a campaign to a list of leads, before it does it.
+
+### Admin-only tools
+
+`set_autonomy_level` and `engage_or_release_brake` change how the whole organisation sends. They are planned as admin-only and need a token with admin access.
+
+### Everything is audited
+
+Every action taken through the MCP server is planned to appear in the activity feed, alongside the actions Nova and your team take, so you can see what the assistant did and when.
+
+<Tip title="Start read-only">
+When early access opens, connect with a read-only token first. Ask reporting questions for a while before you give the assistant write access.
+</Tip>
+
+## Example client configuration
+
+Most MCP clients take a small JSON configuration that names the server, its URL and how to authenticate. The exact format depends on your client, so check its documentation. A typical entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "247meetings": {
+      "url": "https://mcp.247meetings.example/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ORG_SCOPED_TOKEN"
+      }
+    }
+  }
+}
+```
+
+<Note title="Placeholder URL">
+The URL https://mcp.247meetings.example/mcp is a placeholder. The real server address and the supported authentication method will be published when early access opens.
+</Note>
+
+Keep the token out of shared configuration files and version control, the same as any other API token.
+
+## Getting early access
+
+The MCP server is in planning. [Join the waitlist](/features/mcp-ai-connect) to be told when early access opens, and [contact us](/contact) if you have a specific use case you would like us to support.

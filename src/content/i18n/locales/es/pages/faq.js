@@ -1,0 +1,97 @@
+// DRAFT translation by Claude — needs native-speaker review before launch.
+export const faqPage = {
+  meta: {
+    title: 'Preguntas frecuentes | 247Meetings',
+    description:
+      'Respuestas sobre Nova, entregabilidad, seguridad, facturación y MCP: cómo 247Meetings envía, responde, agenda reuniones y protege tu dominio.',
+  },
+  hero: {
+    title: 'Preguntas frecuentes',
+    description: 'Todo lo que la gente pregunta antes y después de empezar con 247Meetings. Busca o explora por tema.',
+  },
+  groups: [
+    {
+      label: 'Producto',
+      items: [
+        { question: '¿Qué hace Nova exactamente?', answer: 'Nova redacta y envía tus primeros correos y seguimientos, lee cada respuesta, la clasifica en uno de nueve tipos, contesta, propone horarios para la reunión y reserva la reunión en el Google Calendar del comercial adecuado, con un enlace de Meet. También envía recordatorios y persigue a quienes no acuden.' },
+        { question: '¿Tengo que dejar que la IA envíe por su cuenta?', answer: 'No. Hay cuatro niveles de autonomía. En el Nivel 1 apruebas cada correo. En el Nivel 4, Nova funciona por sí sola. La mayoría de equipos empiezan en el Nivel 1 y suben a medida que confían en los borradores.' },
+        { question: '¿Qué proveedores de correo admiten?', answer: 'Hoy, Google Workspace. Nova envía desde tus propios buzones mediante delegación en todo el dominio y reserva en Google Calendar. El soporte para cuentas de Gmail fuera de Workspace está en desarrollo.' },
+        { question: '¿Qué es un nivel de autonomía?', answer: 'Un ajuste que decide cuánto hace Nova sin tu aprobación: el Nivel 1 revisa cada correo, el Nivel 2 solo los primeros correos, el Nivel 3 solo plantillas aprobadas y el Nivel 4 es piloto automático total.' },
+        { question: '¿Qué tipos de respuesta reconoce Nova?', answer: 'Nueve: interesado, objeción, ahora no, fuera de la oficina, baja, amenaza legal, llámame, reenviado y rebote. Cada uno tiene su propia acción.' },
+        { question: '¿Cómo agenda reuniones Nova?', answer: 'Lee el tiempo libre del Google Calendar del comercial asignado, propone horarios en su respuesta y reserva el que elija el prospecto, con un enlace de Google Meet y recordatorios.' },
+        { question: '¿Puedo importar mis propios leads?', answer: 'Sí. Sube un CSV, confirma la asignación de columnas sugerida y la verificación elimina las direcciones no válidas y las suprimidas.' },
+        { question: '¿Funciona con mi CRM?', answer: 'Hoy puedes conectar HubSpot, Salesforce o Pipedrive. Enviar reuniones y actividad al CRM llegará pronto.' },
+        { question: '¿Pueden usar una cuenta varias personas?', answer: 'Sí. Invita a tu equipo y asigna a cada persona un rol que decida lo que puede hacer.' },
+        { question: '¿Funciona para agencias con varios clientes?', answer: 'Sí. Cada cliente puede tener su propio espacio de trabajo y cambias entre ellos desde un solo acceso.' },
+      ],
+    },
+    {
+      label: 'Entregabilidad',
+      items: [
+        { question: '¿Cómo proteges mi dominio de envío?', answer: 'Los buzones nuevos aumentan el volumen poco a poco. Los envíos se realizan entre semana en el horario laboral local de cada prospecto. Si las tasas de rebote o de quejas superan tu límite, un freno automático pausa los envíos y abre una incidencia. También revisamos tus registros SPF, DKIM y DMARC y hacemos comprobaciones de listas negras.' },
+        { question: '¿Garantizan llegar a la bandeja de entrada?', answer: 'No. Nadie puede garantizarlo con honestidad. Mantenemos volúmenes razonables, revisamos tu configuración y dejamos de enviar rápido si algo no parece bien.' },
+        { question: '¿Cuándo se envían los correos?', answer: 'De lunes a viernes, entre las 9:00 y las 17:00 en la zona horaria de cada prospecto, con intervalos naturales entre envíos.' },
+        { question: '¿Qué es el freno automático?', answer: 'Una parada para toda la organización que pausa los envíos si las tasas de rebote o de quejas superan los límites que defines, y abre una incidencia.' },
+        { question: '¿Tienen una red de calentamiento?', answer: 'No. Los buzones nuevos siguen un calendario de aumento gradual que hace crecer el volumen de envío real poco a poco.' },
+        { question: '¿Qué registros DNS revisan?', answer: 'SPF, DKIM y DMARC de cada dominio de envío, además del CNAME de tu dominio de seguimiento personalizado y las comprobaciones de listas negras.' },
+        { question: '¿Puedo usar mi propio dominio de seguimiento?', answer: 'Sí, y lo recomendamos. Apunta un CNAME como track.tuempresa.com a 247Meetings, o desactiva el seguimiento de aperturas y clics.' },
+        { question: '¿Cómo se gestionan las bajas?', answer: 'Las respuestas de baja, los clics de cancelación de suscripción y los rebotes definitivos se añaden a tu lista de supresión, que respetan todas las campañas.' },
+        { question: '¿Puedo bloquear el envío a una empresa entera?', answer: 'Sí. Añade *@dominio a tu lista de supresión para bloquear todas las direcciones de ese dominio.' },
+      ],
+    },
+    {
+      label: 'Seguridad',
+      items: [
+        { question: '¿Qué acceso necesita 247Meetings a Google Workspace?', answer: 'Cuatro permisos: enviar correo, leer y organizar correo, gestionar eventos del calendario y leer el directorio de usuarios. Tu administrador los concede mediante delegación en todo el dominio.' },
+        { question: '¿Podemos quitar el acceso?', answer: 'Sí. Un administrador de Workspace puede quitar a 247Meetings de la delegación en todo el dominio desde Google Admin en cualquier momento.' },
+        { question: '¿Admiten la autenticación de dos factores?', answer: 'Sí. Códigos de aplicación de autenticación (TOTP) con códigos de respaldo.' },
+        { question: '¿Admiten el inicio de sesión único (SSO)?', answer: 'El SSO no forma parte del producto actualmente. Cuéntanos si es un requisito.' },
+        { question: '¿Hay registro de auditoría?', answer: 'Sí. Cada acción del agente se registra en el registro de actividad, y las aprobaciones y los cambios quedan vinculados a la persona que los hizo.' },
+        { question: '¿Quién puede cambiar los ajustes de seguridad?', answer: 'Solo los roles que permitas. Subir el nivel de autonomía o liberar el freno automático suele estar limitado a los administradores.' },
+        { question: '¿Dónde encuentro los subencargados?', answer: 'En el centro de confianza, junto con nuestra política de privacidad y el acuerdo de tratamiento de datos.' },
+        { question: '¿Cómo informo de un problema de seguridad?', answer: 'Usa la página de contacto y elige “Seguridad y cumplimiento”.' },
+      ],
+    },
+    {
+      label: 'Facturación',
+      placeholder: true,
+      items: [
+        { question: '¿Cobran por usuario?', answer: 'No. Los planes se basan en los buzones de envío, no en cuántas personas inician sesión. Invita a todo tu equipo.' },
+        { question: '¿Hay una prueba gratuita?', answer: 'Sí. Todos los planes de autoservicio empiezan con una prueba gratuita de 14 días. No necesitas tarjeta, y Nova funciona en el Nivel 1, así que apruebas cada correo durante la prueba.' },
+        { question: '¿Puedo cambiar de plan más adelante?', answer: 'Sí. Mejora tu plan cuando quieras y los nuevos límites se aplican de inmediato. Los cambios a un plan inferior se aplican al inicio de tu siguiente periodo de facturación.' },
+        { question: '¿Hay un descuento anual?', answer: 'Respuesta de ejemplo: la facturación anual ahorra alrededor de un 20 %. Las condiciones finales están en proceso de definición.' },
+        { question: '¿Qué métodos de pago aceptan?', answer: 'Respuesta de ejemplo: las principales tarjetas de crédito, con facturación para los planes anuales y empresariales.' },
+        { question: '¿Puedo cancelar en cualquier momento?', answer: 'Respuesta de ejemplo: los planes mensuales pueden cancelarse antes de la siguiente fecha de facturación.' },
+        { question: '¿Garantizan un número de reuniones?', answer: 'No, y desconfía de quien lo haga. Los resultados dependen de tu oferta, tu lista y tu mercado. Lo que sí garantizamos es que cada respuesta se lee y se gestiona.' },
+      ],
+    },
+    {
+      label: 'MCP e IA',
+      items: [
+        { question: '¿Qué es MCP?', answer: 'El Model Context Protocol, un estándar abierto que permite a los asistentes de IA usar herramientas y datos de otro software.' },
+        { question: '¿Está disponible el servidor MCP de 247Meetings?', answer: 'Todavía no. Está en acceso anticipado. Únete a la lista de espera en la página de MCP.' },
+        { question: '¿Qué podrá hacer un asistente de IA a través de MCP?', answer: 'El plan incluye listar campañas y respuestas, aprobar borradores, lanzar campañas y reservar reuniones, limitado por tu nivel de autonomía.' },
+        { question: '¿Se registrarán las acciones de MCP?', answer: 'Sí. Está previsto que aparezcan en el mismo registro de actividad que todo lo demás.' },
+        { question: '¿Nova redacta los correos con IA?', answer: 'Sí. Nova usa un modelo de lenguaje grande de primera línea, guiado por el perfil de tu empresa, tus productos, tus personas y las comprobaciones de spam.' },
+        { question: '¿Puede la IA decir algo que no queremos?', answer: 'Las personas definen el tono y los temas que hay que evitar, y en los Niveles 1 y 2 apruebas los correos antes de que se envíen.' },
+        { question: '¿Hay una API REST?', answer: 'Sí. La misma API en la que funciona el producto, con tokens limitados a la organización. Consulta la documentación de la API.' },
+      ],
+    },
+  ],
+  cta: { title: '¿Aún tienes una pregunta?', description: 'Pregúntanos directamente en una demo de 30 minutos.' },
+  labels: {
+    home: 'Inicio',
+    faq: 'Preguntas frecuentes',
+    searchLabel: 'Buscar preguntas',
+    searchPlaceholder: 'Busca preguntas, p. ej. “baja” o “2FA”',
+    clearSearch: 'Borrar búsqueda',
+    topicsLabel: 'Temas de preguntas frecuentes',
+    allTopics: 'Todos los temas',
+    questionOne: 'pregunta',
+    questionMany: 'preguntas',
+    noMatch: 'Ninguna pregunta coincide con “{query}”.',
+    tryAnother: 'Prueba con otra palabra o',
+    askDirectly: 'pregúntanos directamente',
+    sampleAnswers: 'Respuestas de ejemplo',
+  },
+}

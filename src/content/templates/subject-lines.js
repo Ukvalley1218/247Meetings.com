@@ -1,0 +1,88 @@
+export const subjectCategories = [
+  { id: 'first-email', label: 'First email' },
+  { id: 'follow-up', label: 'Follow-up' },
+  { id: 'reactivation', label: 'Reactivation' },
+  { id: 'event', label: 'Event and webinar' },
+  { id: 'meeting', label: 'Meeting and scheduling' },
+  { id: 'final', label: 'Final follow-up' },
+]
+
+export const subjectLines = [
+  // First email
+  { text: 'Month-end close at [Company]', category: 'first-email', why: 'It names a process the reader owns, so it reads like an internal note rather than a pitch.' },
+  { text: 'Question about [specific problem]', category: 'first-email', why: 'A plain question signals the email is about their work, not your product.' },
+  { text: '[First name], question on [specific problem]', category: 'first-email', why: 'The first name and a specific topic make it clear this was written for one person.' },
+  { text: 'Idea for [Company]’s [role] team', category: 'first-email', why: 'It promises something useful for a team they care about without overselling it.' },
+  { text: 'Hiring for [role] at [Company]', category: 'first-email', why: 'It refers to a public signal, which shows you did the research before writing.' },
+  { text: '[Company] and [specific problem]', category: 'first-email', why: 'Short and neutral, it tells the reader exactly what the email covers.' },
+  { text: 'How [Company] handles [specific problem]', category: 'first-email', why: 'It invites the reader to share their approach instead of pushing yours.' },
+  { text: 'Noticed your [role] opening', category: 'first-email', why: 'It ties the email to a real, recent change at their company.' },
+  { text: 'Thought on [specific problem]', category: 'first-email', why: 'It is low-key and specific, the way a colleague would flag something.' },
+  { text: 'For the [role] at [Company]', category: 'first-email', why: 'It is honest about who the email is for, which helps when you are not sure of the exact person.' },
+  { text: 'Your post about [specific problem]', category: 'first-email', why: 'Referring to something they actually wrote shows genuine attention, as long as the post exists.' },
+
+  // Follow-up
+  { text: 'Following up on [specific problem]', category: 'follow-up', why: 'Use it to start a new thread when the first email got no reply; it restates the topic so it stands alone.' },
+  { text: 'One more idea for [Company]', category: 'follow-up', why: 'It signals new value rather than a reminder, which suits a fresh thread.' },
+  { text: 'A different angle on [specific problem]', category: 'follow-up', why: 'Works as a new thread when the first angle did not land; it tells the reader this is not a repeat.' },
+  { text: 'Short example for [Company]', category: 'follow-up', why: 'It promises something concrete and quick to read.' },
+  { text: '[First name], one thing I left out', category: 'follow-up', why: 'Honest and personal, it gives a real reason for writing again in a new thread.' },
+  { text: 'Worth a look for your [role] team', category: 'follow-up', why: 'It shifts the focus to the team, which can help if the first email was too narrow.' },
+  { text: 'Notes on [specific problem]', category: 'follow-up', why: 'A good original subject for a step that follow-ups can thread under, since it stays relevant across replies.' },
+  { text: 'How a similar team handled [specific problem]', category: 'follow-up', why: 'It offers a peer example, which is often more persuasive than a claim about your product.' },
+  { text: 'A simpler version of my last note', category: 'follow-up', why: 'It admits the first email may have been too long and offers an easier read.' },
+  { text: 'Checking in on [specific problem]', category: 'follow-up', why: 'Use it for a new thread after a gap; in an existing thread, keep the original subject instead.' },
+  { text: '[specific problem] at [Company]', category: 'follow-up', why: 'A plain topic line that works as the original subject a whole sequence of follow-ups can thread under.' },
+
+  // Reactivation
+  { text: 'Picking back up with [Company]', category: 'reactivation', why: 'It is honest that there was earlier contact and reopens the conversation without pressure.' },
+  { text: 'Still working on [specific problem]?', category: 'reactivation', why: 'It checks whether the original need is still real, which is easy to answer either way.' },
+  { text: 'Since we last spoke', category: 'reactivation', why: 'Only use it when you did speak before; it suggests there is news worth sharing.' },
+  { text: 'Has anything changed at [Company]?', category: 'reactivation', why: 'It gives the reader an easy opening to share what is different now.' },
+  { text: 'Revisiting [specific problem]', category: 'reactivation', why: 'It names the topic you discussed before, so the reader can place the email quickly.' },
+  { text: 'Is [specific problem] back on your list?', category: 'reactivation', why: 'It respects that priorities shift and asks a simple yes or no question.' },
+  { text: 'You asked me to check back', category: 'reactivation', why: 'Only use it when they really did ask; then it reminds them this email was invited.' },
+  { text: 'New since we last talked', category: 'reactivation', why: 'It gives a real reason to reconnect, as long as there is something genuinely new to share.' },
+  { text: 'Worth revisiting at [Company]?', category: 'reactivation', why: 'It is a soft question that leaves the reader in control of the decision.' },
+  { text: 'Fresh look at [specific problem]', category: 'reactivation', why: 'It signals a new perspective rather than the same pitch sent again.' },
+  { text: '[First name], a quick update', category: 'reactivation', why: 'Short and personal, it works well for contacts who already know who you are.' },
+
+  // Event and webinar
+  { text: '[event name] follow-up', category: 'event', why: 'It ties the email to a shared event, so the reader knows the context straight away.' },
+  { text: 'Saw you were at [event name]', category: 'event', why: 'It names a real shared experience, as long as they actually attended.' },
+  { text: 'Recording from [event name]', category: 'event', why: 'It offers something useful the reader may have wanted anyway.' },
+  { text: 'Slides from [event name]', category: 'event', why: 'A concrete, helpful item makes the email easy to open and easy to reply to.' },
+  { text: 'Will you be at [event name]?', category: 'event', why: 'A simple question before an event opens the door to meeting in person.' },
+  { text: 'Your question at [event name]', category: 'event', why: 'It builds on something they said, which shows you were listening.' },
+  { text: 'Meet at [event name] on [day]?', category: 'event', why: 'It proposes a specific day, which makes it easier to say yes.' },
+  { text: 'Session on [specific problem] on [day]', category: 'event', why: 'It tells the reader the topic and the date up front, so they can decide quickly.' },
+  { text: 'After [event name]', category: 'event', why: 'Short and calm, it reads like a note between people who were in the same room.' },
+  { text: 'Small session for [role] leads', category: 'event', why: 'It makes the invitation feel relevant and personal rather than a mass webinar blast.' },
+  { text: 'Coffee at [event name]?', category: 'event', why: 'A low-commitment ask that feels human and is easy to accept.' },
+
+  // Meeting and scheduling
+  { text: 'Time for [day]?', category: 'meeting', why: 'Short and direct, it gets straight to the scheduling question.' },
+  { text: 'Two times that might work', category: 'meeting', why: 'It tells the reader the email contains options, which cuts out back and forth.' },
+  { text: 'Confirmed for [day]', category: 'meeting', why: 'A clear confirmation the reader can find later in their inbox.' },
+  { text: 'Moving our call to [day]?', category: 'meeting', why: 'It asks rather than assumes, which is polite when changing plans.' },
+  { text: 'Agenda for [day]', category: 'meeting', why: 'It sets expectations before the meeting and makes it more likely to go ahead.' },
+  { text: 'Tomorrow’s call with [Company]', category: 'meeting', why: 'A plain reminder that is easy to recognise and act on.' },
+  { text: 'Sorry we missed each other', category: 'meeting', why: 'A no-blame line for a no-show that makes it easy to rebook.' },
+  { text: 'New time for our call', category: 'meeting', why: 'It tells the reader exactly what changed without them opening the email.' },
+  { text: '20 minutes on [specific problem]', category: 'meeting', why: 'It states the time and the topic, so the ask feels small and clear.' },
+  { text: 'Calendar invite for [day]', category: 'meeting', why: 'It explains the invite that follows so it does not look unexpected.' },
+  { text: 'Who else should join on [day]?', category: 'meeting', why: 'It helps bring the right people into the meeting before it happens.' },
+
+  // Final follow-up
+  { text: 'Closing the loop on [specific problem]', category: 'final', why: 'It signals this is the last note, which often prompts a clear yes or no.' },
+  { text: 'Should I stop reaching out?', category: 'final', why: 'It gives the reader an easy, respectful way to say no.' },
+  { text: 'Last note on [specific problem]', category: 'final', why: 'Honest about being the final email, as long as you really do stop after it.' },
+  { text: 'Not a priority right now?', category: 'final', why: 'It accepts that timing may be wrong and invites a short reply.' },
+  { text: 'Is someone else the right person?', category: 'final', why: 'It gives the reader a simple way to point you to a colleague.' },
+  { text: 'Wrong person for [specific problem]?', category: 'final', why: 'It acknowledges you may have the wrong contact without sounding pushy.' },
+  { text: 'I’ll leave it here', category: 'final', why: 'A calm sign-off that respects the reader’s silence.' },
+  { text: 'Leaving this with you', category: 'final', why: 'It hands the decision to the reader and ends the sequence politely.' },
+  { text: 'One last idea for [Company]', category: 'final', why: 'It ends with something useful rather than another reminder.' },
+  { text: 'Okay to close this out?', category: 'final', why: 'A simple question that is easy to answer either way.' },
+  { text: 'Pausing for now', category: 'final', why: 'It tells the reader you will stop, which removes pressure and keeps the door open.' },
+]

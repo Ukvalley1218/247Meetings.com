@@ -1,0 +1,114 @@
+---
+slug: cold-emails-per-day-per-mailbox
+---
+
+"How many cold emails can I send per day from one mailbox?" is one of the most common questions in outbound, and one of the most commonly answered with false confidence. You will find people quoting a single number as if inbox providers had published it. They have not. Google and Yahoo publish rules on authentication, unsubscribes and spam complaints, and email providers have their own sending limits, but there is no official safe number for cold email.
+
+What there is, instead, is a set of factors that decide how much a given mailbox can send without harming its reputation. This post explains those factors, why spreading volume across mailboxes and keeping caps matters, how to ramp up a new mailbox, and the warning signs that tell you to slow down.
+
+<KeyTakeaways items={[
+  'There is no official safe number. The right volume depends on mailbox age, domain reputation, list quality and engagement.',
+  'New mailboxes should start small and ramp up gradually over several weeks.',
+  'Spread volume across several mailboxes, each with a firm daily cap, rather than pushing one hard.',
+  'Rising bounces, complaints or a sudden drop in replies are signals to slow down at once.',
+]} />
+
+## Why there is no magic number
+
+Inbox providers do not judge a single number. They judge patterns. Two mailboxes sending the same volume can get very different results because everything else about them is different.
+
+Picture two senders. Ana P. at Kestrel Labs sends from a mailbox she has used for three years, on a domain with a long history of normal business email, to a verified list of people whose roles match her product closely. Ben C. at Orbitly sends the same volume from a mailbox created last week, on a domain registered last month, to a list he has not verified. Ana’s mail mostly lands in inboxes and gets replies. Ben’s mail bounces, a few people mark it as spam, and within days much of it is filtered.
+
+The volume was the same. The outcome was not. That is why any honest answer to "how many per day" starts with "it depends", and then explains on what.
+
+## The factors that decide your volume
+
+### Mailbox age and history
+
+A mailbox with a long record of normal sending and receiving has a track record that providers can see. A brand-new mailbox has none. Sudden high volume from an account with no history is one of the clearest spam signals there is, because it is exactly how throwaway spam accounts behave.
+
+### Ramp-up
+
+Volume should grow gradually. A mailbox that goes from zero to its full daily volume overnight looks very different from one that grows steadily over several weeks. Gradual growth gives providers time to see that recipients receive your mail without complaint.
+
+### Domain reputation
+
+Reputation attaches to your domain as well as to each mailbox. A domain with a history of complaints or bounces will hold back every mailbox on it. Authentication matters here too: SPF, DKIM and DMARC should all be in place and passing, which we explain in [SPF vs DKIM vs DMARC](/blog/spf-vs-dkim-vs-dmarc).
+
+Bulk volume also changes which rules apply. Google treats senders of around 5,000 or more messages a day to Gmail accounts as bulk senders, counted across the whole domain, with stricter requirements. See [Gmail and Yahoo bulk sender rules, explained](/blog/gmail-yahoo-bulk-sender-rules).
+
+### List quality
+
+Every invalid address you send to becomes a bounce, and bounces are one of the fastest ways to damage a sender’s standing. A verified, current list lets a mailbox send more safely than an unverified one. Old lists are worse than they look, because people change jobs and addresses go dead.
+
+### Engagement
+
+Providers watch what recipients do. Replies are a strong positive signal. Spam complaints are a strong negative one: Google’s guidance is to keep the spam rate below 0.1% and never let it reach 0.3%. Mail that is relevant to the reader earns replies and avoids complaints, which in turn supports more volume over time. Mail that is not relevant will hit limits no matter how carefully you ramp.
+
+### Your email provider’s own limits
+
+Your mailbox provider also has its own daily sending limits for each account. These are technical ceilings, not recommendations, and cold email volumes should sit far below them. Being allowed to send a number of messages is not the same as being wise to.
+
+<InlineCta title="Caps and ramp-up, set once" text="247Meetings ramps each Google Workspace mailbox gradually and enforces a daily cap, so no single mailbox is pushed too hard." />
+
+## Why spreading across mailboxes matters
+
+If you need more total volume, the safer path is usually more mailboxes rather than more volume per mailbox.
+
+- **Each mailbox stays within a normal pattern.** A modest daily volume from each of several real people looks like a normal sales team. A large volume from one person does not.
+- **Problems stay contained.** If one mailbox runs into trouble, you can pause it while the others keep going.
+- **Replies are easier to handle.** Each conversation sits with a real person whose name was on the email.
+
+Two cautions. First, more mailboxes on the same domain still share that domain’s reputation, so spreading is not a way around bad lists or poor targeting. Second, the domain total is what counts towards bulk sender status at Google, not each mailbox separately.
+
+### Why caps should stay in place
+
+A daily cap is not just for the ramp-up period. Keep one on every mailbox permanently. Caps protect you from mistakes: an import that doubles a list, a sequence set up twice, a campaign launched to the wrong segment. Without a cap, one error can push a mailbox far beyond its normal pattern in a single day.
+
+## How to ramp up a new mailbox
+
+A sensible ramp has three parts: start small, grow steadily and only grow when the numbers say it is safe.
+
+### An illustrative starting point
+
+The schedule below is an example to show the shape of a ramp, not a rule. Your own numbers should depend on the factors above, and you should slow down or stop the moment the warning signs appear.
+
+1. **Week 1:** a small number of emails a day, for example around 10, to your best-fit, verified contacts.
+2. **Week 2:** increase gradually, for example to around 20 a day, if bounces and complaints stay low.
+3. **Week 3:** increase again, for example to around 30 a day, still watching every signal.
+4. **Week 4 onwards:** hold at a modest steady volume, for example somewhere around 30 to 50 a day, and only go higher if your results clearly support it.
+
+Some teams stay at the lower end permanently and add mailboxes instead. That is a perfectly good choice.
+
+### Make the early sends count
+
+During ramp-up, send to the contacts most likely to find your email relevant. Early replies help, and early complaints hurt more than later ones because there is less history to balance them.
+
+### Send like a person
+
+Send during the recipient’s working hours, on weekdays, with natural gaps between messages rather than in bursts. Use plain text and avoid heavy links and attachments. Keep follow-ups in the same thread so each lead sees one conversation.
+
+<Tip title="Follow-ups count towards the cap">
+Your daily cap should include follow-ups, not only first emails. A mailbox sending a modest number of new emails a day can still exceed a safe total once the second and third steps of earlier sequences fall due.
+</Tip>
+
+## Warning signs to slow down
+
+Watch these signals every day during ramp-up and at least weekly after that.
+
+- **Bounces are rising.** Usually a list problem. Pause, check the list and verify again before continuing.
+- **Spam complaints appear.** Even a few are worth investigating. Check targeting, message content and how easy it is to opt out.
+- **Replies drop suddenly** with no change in targeting or copy. Mail may be landing in spam.
+- **Deferrals or rejections** appear in bounce messages, especially with codes about rate limits, reputation or authentication.
+- **Your domain shows up on a blacklist.** Stop and find the cause before sending more.
+- **Postmaster Tools shows a rising spam rate** for mail to Gmail users.
+
+When you see one of these, reduce volume or pause, find the cause and fix it before you resume. Increasing volume to "push through" almost always makes it worse.
+
+<Note title="Set limits in advance">
+Decide your bounce and complaint limits before a campaign starts, and pause sending automatically when they are crossed. It is much easier to stick to a limit you set when things were calm.
+</Note>
+
+## How 247Meetings helps
+
+247Meetings sends through your Google Workspace mailboxes with a ramp-up schedule and a daily cap on each one, in a weekday window of 9:00 to 17:00 in each lead’s time zone with natural spacing between sends. It checks your DNS records, auto-pauses a mailbox that runs into trouble and applies an [organisation-wide auto-brake](/features/incidents-auto-brake) if bounce or complaint rates cross your limits. See [mailbox ramp-up](/features/mailbox-warmup) and [deliverability guardrails](/features/deliverability-guardrails) for details. It does not use a warm-up network or guarantee inbox placement; it keeps your sending patterns sensible so your reputation has the best chance to hold.

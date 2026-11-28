@@ -1,0 +1,135 @@
+---
+slug: bounce-rate-and-complaint-rate
+---
+
+If you send cold email, two numbers decide whether your messages keep reaching the inbox: your bounce rate and your complaint rate. Reply rates and meetings booked tell you whether your campaigns are working. Bounces and complaints tell you whether you will still be able to run campaigns next month.
+
+This post explains what each number means, how they are measured, what Google says about acceptable complaint levels, what rising numbers usually point to, and how to set limits that stop sending automatically before the damage is done.
+
+<KeyTakeaways items={[
+  'Bounce rate mostly measures list quality. Complaint rate measures how welcome your email is.',
+  'Hard bounces should be suppressed straight away. Soft bounces need watching, not panic.',
+  'Google guidance: keep the spam rate in Postmaster Tools below 0.1% and never let it reach 0.3%.',
+  'Decide your limits before you send, and let sending pause automatically when they are crossed.',
+]} />
+
+## What bounce rate and complaint rate actually measure
+
+**Bounce rate** is the share of emails you sent that could not be delivered. If you send 500 emails and 10 come back as undeliverable, your bounce rate for that batch is 2%. (These numbers are an example, not a benchmark.)
+
+**Complaint rate** is the share of recipients who marked your email as spam. Inbox providers watch this closely, because a spam report is the clearest signal a reader can give that they did not want your message.
+
+The two numbers tell you different things:
+
+- A high bounce rate usually means **your list is the problem**: addresses that do not exist, people who have left the company, typos, or old data.
+- A high complaint rate usually means **your message or targeting is the problem**: you are writing to people who do not see why you are contacting them, too often, or with no easy way to say no.
+
+Both damage your sender reputation. Inbox providers see a sender with many bounces as someone who does not maintain their list, which is typical of spammers. They see a sender with many complaints as someone whose email people do not want. Either way, more of your email starts landing in spam, including the messages going to people who would have been glad to hear from you.
+
+## Hard bounces and soft bounces
+
+Not every bounce means the same thing. When an email fails, the receiving server returns an error, and that error tells you whether the problem is permanent or temporary.
+
+### Hard bounces: permanent failures
+
+A hard bounce means the email will never be delivered to that address. Common causes:
+
+- the mailbox does not exist, or never did
+- the person has left and their account was closed
+- the domain does not exist or does not accept email
+
+Hard bounces carry permanent error codes, typically in the 5xx range. The right response is simple: stop emailing that address, permanently. Add it to your suppression list so no future campaign or import can include it again. Continuing to send to addresses that hard-bounce is one of the fastest ways to damage your reputation.
+
+### Soft bounces: temporary failures
+
+A soft bounce means delivery failed this time but might succeed later. Common causes:
+
+- the recipient's mailbox is full
+- the receiving server is busy or temporarily unavailable
+- the message was deferred, sometimes because the receiving server is limiting how much it accepts from you
+
+Soft bounces usually carry temporary error codes, typically in the 4xx range, and sending systems often retry them. A few soft bounces are normal. A sudden rise in deferrals across one provider is worth paying attention to, because it can mean that provider has started to distrust your mail.
+
+<Tip title="Read the bounce message">
+The text returned with a bounce often says exactly what went wrong: unknown user, mailbox full, or a policy or reputation block. Read a sample before deciding what the numbers mean.
+</Tip>
+
+<InlineCta title="Set your limits once, let the brake do the rest" text="247Meetings tracks bounces and complaints across your organisation and pauses sending automatically when a limit is crossed." />
+
+## How complaint rate is measured
+
+Bounce rate is easy to measure yourself, because the bounces come back to your mailbox. Complaints are harder. When someone clicks "Report spam" in Gmail, you are not told who did it. The inbox provider records it and reflects it in how it treats your future mail.
+
+### Google Postmaster Tools
+
+For Gmail, the main source is **Google Postmaster Tools**, a free service where you verify ownership of your sending domain and then see data about how Gmail treats your mail. Its spam rate shows the share of your email delivered to the inbox that recipients reported as spam, per day.
+
+A few things to know about it:
+
+- Data only appears once you send enough daily volume to Gmail users. Small senders may see little or nothing.
+- It reports on your domain, not on individual campaigns or mailboxes.
+- It shows you a trend, which is more useful than any single day.
+
+Google's guidance for senders is clear: **keep your spam rate below 0.1%, and avoid ever reaching 0.3% or higher.** These figures appear in Google's email sender guidelines, which were tightened when Gmail's sender requirements took effect in February 2024. Bulk senders who reach the higher level risk losing some of the protections and mitigations Google otherwise offers.
+
+To put those numbers in plain terms: 0.1% is one spam report for every 1,000 emails delivered. That is a low bar, which is why it is worth taking every complaint seriously.
+
+### Other signals
+
+Yahoo publishes similar sender requirements and asks senders to keep complaint rates low. Some providers also offer feedback loops that report complaints back to the sender. And a reply asking to be removed, while not a spam report, is a strong hint that others in the same campaign may have clicked the button instead.
+
+<Note title="Postmaster data is a lagging signal">
+Postmaster Tools data is delayed and aggregated. By the time a spike shows, the emails that caused it went out days ago. That is why your own limits, applied as you send, matter more than checking a dashboard.
+</Note>
+
+## What rising numbers usually mean
+
+Numbers on their own do not explain much. Patterns do. Here is what common changes tend to point to.
+
+**Bounces rise sharply on a new campaign.** The list is almost always the cause. It may not have been verified, may be old, or may come from a source with poor data. Stop the campaign, verify the remaining addresses, and remove anything that fails.
+
+**Bounces creep up slowly over months.** Your data is ageing. People change jobs, and old contacts decay. Re-verify contacts before reusing them in a new campaign.
+
+**Soft bounces and deferrals rise at one provider.** That provider may be limiting how much mail it accepts from you. Common causes are sending too much too quickly, a new mailbox sending at full volume, or a reputation problem. Reduce volume and check your authentication.
+
+**Complaints rise after a change in targeting.** You are reaching people who do not see the relevance. Look at which persona, industry or list the complaints cluster around.
+
+**Complaints rise with follow-ups.** Your cadence may be too aggressive, or your follow-ups may not add anything new. People who ignored two emails are more likely to report the third.
+
+**Complaints rise with no obvious change.** Check that opt-outs are working. If people cannot find a way to unsubscribe, or their requests are not honoured, the spam button becomes their only option.
+
+## What to do when a number crosses your limit
+
+When either number crosses a limit you have set, the order of steps matters.
+
+1. **Stop sending.** Pause the affected campaigns, mailboxes or, if the problem is organisation-wide, everything. Continuing while you investigate makes it worse.
+2. **Find the source.** Work out which campaign, list, mailbox or domain the bounces or complaints came from. They rarely spread evenly.
+3. **Fix the cause.** Verify or remove the bad list. Tighten targeting. Slow the cadence. Check SPF, DKIM and DMARC still pass. Check blacklists. Confirm the unsubscribe link and List-Unsubscribe header work.
+4. **Suppress the right addresses.** Hard bounces and anyone who opted out go on the suppression list, permanently.
+5. **Restart slowly.** Resume at a lower volume and watch the numbers before returning to normal levels.
+
+For more detail on each step, the [email deliverability guide](/guides/email-deliverability) and the post on [Gmail and Yahoo bulk sender rules](/blog/gmail-yahoo-bulk-sender-rules) are good next reads.
+
+## Set limits and an automatic brake
+
+The most useful thing you can do is decide your limits before you start, rather than in the middle of a problem. Write down:
+
+- the **bounce rate** at which you will pause sending
+- the **complaint rate** at which you will pause sending, set comfortably below Google's 0.1% guidance
+- the **time window** you measure over, such as a rolling day or a recent batch of sends
+- **who is told** when a limit is crossed, and who decides when to resume
+
+Then make the pause automatic. A person checking a dashboard once a day will notice a problem hours after it started. An automatic brake stops sending the moment the limit is crossed, so the number of emails that go out under a bad list or a bad message stays small.
+
+It also helps to have two levels of protection:
+
+- **Per mailbox:** if one mailbox starts bouncing or getting complaints, pause that mailbox alone.
+- **Across the organisation:** if the problem is wider, pause all sending until someone has looked.
+
+<Tip title="Prevention beats the brake">
+A brake limits damage, but it is better never to need it. Verify every list, ramp new mailboxes gradually, keep daily caps in place, write to one clear persona, and make opting out easy.
+</Tip>
+
+## How 247Meetings helps
+
+247Meetings tracks bounce and complaint rates as Nova sends, and its organisation-wide [auto-brake](/features/incidents-auto-brake) pauses sending when your limits are crossed, alongside automatic pausing for individual mailboxes. Hard bounces and opt-outs go straight to your suppression list, CSV imports are verified before the first send, and DNS and blacklist checks run on your domains. You can see how this fits together on the [deliverability guardrails page](/features/deliverability-guardrails), or check your domain now with the free [deliverability checker](/tools/deliverability-checker).

@@ -1,0 +1,118 @@
+---
+slug: getting-started
+---
+
+This page takes you from an empty account to a launched campaign, then shows you how to make your first API request. Most of the setup happens once. After launch, Nova writes and sends first emails, sends follow-ups, reads and classifies replies, proposes slots and books meetings on your reps' Google Calendars, within the limits you set.
+
+You need a Google Workspace admin for the first step and someone who knows your offer and buyers for the profile steps. Developers can skip ahead to the API section, but the API only shows useful data once a campaign exists.
+
+## 1. Connect Google Workspace
+
+247Meetings sends from your own Google Workspace mailboxes using domain-wide delegation. A Workspace admin grants 247Meetings access once for the domain, and you then choose which mailboxes Nova may send from and which reps' calendars it may book on.
+
+Follow the step-by-step instructions on the [Google Workspace integration page](/integrations/google-workspace). When the connection works, your mailboxes appear in the app with their ramp-up schedule and daily cap.
+
+<Note title="Workspace only for now">
+Sending currently requires Google Workspace. Personal Gmail accounts outside Workspace are not supported yet.
+</Note>
+
+## 2. Pass the DNS check
+
+Before you send, the app checks each sending domain for:
+
+- **SPF**: a TXT record listing the servers allowed to send for your domain.
+- **DKIM**: a signature whose public key is published in DNS under a selector.
+- **DMARC**: a TXT record at `_dmarc.` on your domain with a policy and reporting address.
+- **Tracking CNAME**: only if you use a custom tracking domain for opens and clicks.
+
+The app also checks your domain against common blacklists. Fix anything marked as failing before you launch. If you are unsure what a record should contain, the [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc) explains each one.
+
+## 3. Describe your company, products and personas
+
+Nova drafts every email from what you tell it, so this step decides how good the emails are.
+
+1. **Company profile**: what you do, who you serve and how you talk about it.
+2. **Products**: each product or offer, the problem it solves and the proof points you are happy to use.
+3. **Personas**: the roles you sell to, what they care about and the objections they tend to raise.
+
+Be concrete. "Helps finance teams at logistics companies close the month faster" gives Nova far more to work with than "a leading platform". See [ICP and personas](/features/icp-personas) for more on this step.
+
+## 4. Import leads
+
+Upload a CSV of leads. The import wizard asks you to map your columns (email, first name, company, title, time zone and so on) and then runs verification, so you can see how many rows are valid, risky or rejected before anything is sent. Addresses on your suppression list, including whole domains added as `*@domain`, are never contacted.
+
+More detail is on the [lead import page](/features/lead-import).
+
+## 5. Build a campaign
+
+A campaign ties together a set of leads, a persona, a product and a sequence. Choose a built-in sequence or build your own steps with timing. Every sequence stops for a lead as soon as that lead replies.
+
+Sending follows the same rules for every campaign: weekdays between 9:00 and 17:00 in the lead's own time zone, with natural spacing between messages, and never above each mailbox's daily cap.
+
+Set up meeting routing as well: round robin, sequential, weighted, soonest available or by owner, with optional weekly caps per rep.
+
+## 6. Choose an autonomy level
+
+The autonomy level decides how much Nova does without asking:
+
+| Level | What you review |
+|---|---|
+| L1 | Every email before it is sent |
+| L2 | First emails only |
+| L3 | Only emails that match approved templates go without review |
+| L4 | Full autopilot |
+
+A sensible start is L1 or L2, moving up once you trust the drafts. Some replies always go to a human whatever the level, such as legal threats, "call me" requests and pricing questions outside your playbook. See [autonomy levels](/features/autonomy-levels).
+
+## 7. Launch
+
+Launch the campaign from the campaign page. From then on you can follow every action Nova takes in the activity feed, review anything waiting in approvals, and pick up handoffs. If bounce or complaint rates rise too far, the org-wide auto-brake pauses sending until you look into it.
+
+## Your first API request
+
+Once a campaign exists, you can read it through the REST API.
+
+### Get an organisation-scoped token
+
+API requests use a bearer token that is scoped to one organisation. You create tokens from your organisation settings (exact location in the app to confirm). Give the token only the access it needs, and store it like a password. [Authentication](/docs/authentication) covers scopes, rotation and errors.
+
+Keep the token in an environment variable rather than in your code:
+
+```bash
+export API_TOKEN="paste-your-token-here"
+```
+
+### List your campaigns
+
+Call `GET /api/v1/campaigns`. The host below is a placeholder; use the base URL shown in your organisation settings.
+
+```bash
+curl -s https://api.247meetings.example/api/v1/campaigns \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "Accept: application/json"
+```
+
+A successful response wraps the results in `data`, with a `nextCursor` for the next page:
+
+```json
+{
+  "data": [
+    {
+      "id": "cmp_01HZX4K2",
+      "name": "Fintech CFOs, Q1",
+      "status": "active",
+      "autonomyLevel": 2,
+      "createdAt": "2026-11-02T09:14:00Z"
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+The fields shown are illustrative; check the [API reference](/docs/api) for the full shape. If you get a 401, the token is missing, wrong or revoked. If you get a 403, the token is valid but lacks access to this resource.
+
+<Tip title="Next steps">
+Try fetching stats for one campaign with GET /api/v1/campaigns/:id/stats, or list recent replies. Both examples are in the API reference.
+</Tip>
+
+If you get stuck at any step, [contact us](/contact).

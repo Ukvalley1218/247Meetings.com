@@ -1,0 +1,26 @@
+# 247Meetings
+
+> 247Meetings is an autonomous outbound-meeting platform. Its AI agent, Nova, runs the cold-email lifecycle for a company’s Google Workspace mailboxes: it writes and sends first emails and follow-ups, reads and classifies every reply, answers it, proposes meeting times and books meetings on the right sales rep’s Google Calendar with a Google Meet link. Teams choose how much Nova does alone with four autonomy levels, and safety brakes protect the sending domain.
+
+## Key pages
+
+- [Product overview](https://www.247meetings.com/product): every feature, grouped by job
+- [How it works](https://www.247meetings.com/how-it-works): setup, launch and a lead’s journey day by day
+- [Pricing](https://www.247meetings.com/pricing)
+- [Autonomy levels](https://www.247meetings.com/features/autonomy-levels)
+- [Reply handling](https://www.247meetings.com/features/reply-handling): the nine reply types and actions
+- [Deliverability guardrails](https://www.247meetings.com/features/deliverability-guardrails)
+- [Security](https://www.247meetings.com/security) and [Trust center](https://www.247meetings.com/trust)
+- [Docs](https://www.247meetings.com/docs)
+
+## Guides
+
+- [The cold email playbook](https://www.247meetings.com/guides/cold-email-playbook)
+- [Email deliverability guide](https://www.247meetings.com/guides/email-deliverability)
+- [SPF, DKIM and DMARC explained](https://www.247meetings.com/guides/spf-dkim-dmarc)
+
+## Status of features
+
+- Available: Gmail sending via Google Workspace, AI drafting, follow-up sequences, reply classification and handling, Google Calendar booking and routing, autonomy levels, human handoff, deliverability guardrails, suppression, analytics, roles and 2FA.
+- Coming soon: CRM push sync (HubSpot, Salesforce, Pipedrive), direct lead fetch from data providers, public booking page.
+- Early access: MCP server for AI assistants.

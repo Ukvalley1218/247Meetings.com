@@ -1,0 +1,127 @@
+---
+slug: gmail-yahoo-bulk-sender-rules
+---
+
+In October 2023, Google and Yahoo both announced new requirements for anyone sending email to their users. Enforcement began in February 2024 and has tightened since. The rules are not secret and not complicated, but they are often misquoted: some people think they only apply to newsletters, others think a small team sending cold email can ignore them.
+
+This post explains what the rules require, who counts as a bulk sender, what applies to every sender regardless of volume, what happens if you fall short, and a practical checklist you can work through today. It is written from the official guidance, but providers update their rules, so treat the official pages as the final word.
+
+<KeyTakeaways items={[
+  'Every sender should authenticate with SPF or DKIM, keep spam complaints low and send properly formatted mail.',
+  'Bulk senders, around 5,000 or more messages a day to Gmail accounts by Google’s definition, also need SPF, DKIM and DMARC, alignment and one-click unsubscribe.',
+  'Unsubscribe requests should be honoured within two days.',
+  'Google’s guidance is to keep the spam rate below 0.1% and never reach 0.3%.',
+]} />
+
+<Note title="Rules change">
+This post reflects the published guidance as we understand it at the time of writing. Google and Yahoo can and do update their requirements. Always check the official pages: Google’s [email sender guidelines](https://support.google.com/a/answer/81126) and the [Yahoo Sender Hub](https://senders.yahooinc.com/).
+</Note>
+
+## Who counts as a bulk sender
+
+Google defines a bulk sender as one that sends close to 5,000 or more messages to personal Gmail accounts within a 24-hour period. A few details matter here:
+
+- **It is counted by domain.** Messages sent from the same primary domain count together, so ten mailboxes each sending 500 a day add up to 5,000.
+- **It refers to personal Gmail accounts.** Google’s count is about messages to personal Gmail addresses, not to every address hosted on Google.
+- **The status sticks.** Google has said that once a domain is treated as a bulk sender, it keeps that status. Dropping your volume afterwards does not reset it.
+
+Yahoo does not publish an exact number. It describes its requirements for bulk senders in similar terms and applies the core expectations to everyone.
+
+The practical lesson: do not plan your setup around staying just under a threshold. If your outbound grows, you will cross it, and the bulk requirements are good practice anyway. Meeting them from the start costs very little.
+
+## What applies to every sender
+
+Some requirements apply no matter how much you send. If you send any email to Gmail or Yahoo users, you should:
+
+- **Authenticate your mail** with SPF or DKIM. In practice, set up both.
+- **Have valid forward and reverse DNS** for your sending servers. If you send through a major provider such as Google Workspace, this is handled for you.
+- **Use a secure connection (TLS)** when sending. Again, major providers do this already.
+- **Keep spam complaints low.** Google’s guidance is to keep the spam rate reported in Postmaster Tools below 0.1% and to avoid ever reaching 0.3%.
+- **Format messages properly** according to the internet message standard, RFC 5322.
+- **Not impersonate** other domains, including putting a Gmail address in the From line when you are not sending from Gmail.
+
+None of these is unusual. A normal business mailbox on a properly configured domain will meet most of them out of the box. The one that needs ongoing attention is the spam rate, because it depends on who you email and what you send.
+
+<InlineCta title="Guardrails built into every campaign" text="Nova checks your DNS records, adds List-Unsubscribe headers and pauses sending if bounce or complaint rates cross your limits." />
+
+## What bulk senders must add
+
+If you are a bulk sender, the requirements go further.
+
+### SPF, DKIM and DMARC
+
+You need all three, not just one. SPF and DKIM prove the message is allowed and genuine. DMARC is a DNS record that tells receivers what to do when checks fail and where to send reports. Google’s minimum is a DMARC record with a policy of `p=none`, which means "monitor only". That is enough to meet the requirement, though many organisations later move to quarantine or reject once they are confident all their legitimate mail passes. For a plain explanation of how the three fit together, see [SPF vs DKIM vs DMARC](/blog/spf-vs-dkim-vs-dmarc).
+
+### Alignment
+
+The domain in your visible From address must align with the domain that passed SPF or DKIM. In other words, if your email says it is from priya@northfield.example, the authentication should be for northfield.example (or a subdomain of it), not for some unrelated sending service’s domain. Alignment is the part people most often miss when they send through third-party tools.
+
+### One-click unsubscribe
+
+Marketing and subscribed messages must support one-click unsubscribe. Technically this means two email headers:
+
+- `List-Unsubscribe`, which gives a link the inbox can use to unsubscribe the reader.
+- `List-Unsubscribe-Post`, which tells the inbox it can do so with a single request, as defined in [RFC 8058](https://datatracker.ietf.org/doc/html/rfc8058).
+
+When both are present, Gmail and Yahoo can show an unsubscribe option next to the sender’s name. Google also expects a clearly visible unsubscribe link in the message body.
+
+Whether every cold email counts as "marketing" is a fair question, but the safe answer is to treat it as if it does. An easy unsubscribe costs you a contact who was never going to buy. A hidden one costs you a spam complaint.
+
+### Honour unsubscribes within two days
+
+Once someone unsubscribes, stop emailing them within two days. That includes follow-ups already scheduled in a sequence. This is stricter than US CAN-SPAM, which allows 10 business days, so if you follow the Gmail and Yahoo rule, you also meet the US one.
+
+## What happens if you break the rules
+
+The providers do not publish a precise penalty schedule, and you should be wary of anyone who claims to know one. What Google describes is a range of responses to mail that does not meet its requirements:
+
+- **Rate limiting**, where some of your messages are delayed or temporarily refused.
+- **Spam placement**, where messages are delivered but go to the spam folder.
+- **Rejection**, where messages are refused outright with an error code.
+
+Google has said enforcement increases gradually, and that it has moved towards rejecting more non-compliant traffic over time. Spam rates above 0.3% can also make a sender ineligible for some of Google’s mitigation options, so recovering takes longer.
+
+For cold email, the most common symptom is not a dramatic rejection. It is a slow drop in replies as more mail quietly lands in spam. That is why it is worth watching your numbers rather than waiting for an error.
+
+### How to see where you stand
+
+- **Google Postmaster Tools** shows the spam rate and authentication results for mail sent to Gmail users, once your domain has enough volume to report on.
+- **DMARC reports**, sent to the address in your record’s `rua` tag, show which sources are sending as your domain and whether they pass.
+- **Bounce messages** often include a code and a short reason. A sudden rise in authentication-related bounces is a clear sign something has broken.
+
+## A practical compliance checklist
+
+Work through this list for every domain you send from. Most items take minutes.
+
+1. **SPF record exists and passes.** It lists every service that sends as your domain and stays within the limit of 10 DNS lookups.
+2. **DKIM is enabled** for your email provider and any other service that sends as you, and signed messages pass.
+3. **DMARC record exists** at `_dmarc.yourdomain`, with at least `p=none` and a reporting address.
+4. **From domain aligns** with the domain that passes SPF or DKIM.
+5. **Forward and reverse DNS and TLS** are in place. If you send through Google Workspace, confirm rather than configure.
+6. **List-Unsubscribe and List-Unsubscribe-Post headers** are added to every outbound email.
+7. **A visible unsubscribe link** and your physical postal address are in the footer.
+8. **Unsubscribes and opt-out replies** go onto a suppression list straight away and stop all future sends, including scheduled follow-ups, well within two days.
+9. **Postmaster Tools** is set up for your domain so you can see spam rates.
+10. **Limits are set** for complaint and bounce rates, with sending paused if they are crossed.
+11. **Lists are verified** before import, to keep bounces low.
+12. **Volume per mailbox is capped and ramped**, so a single mailbox never sends far more than its history supports.
+
+If you want a quick check of your public DNS records, our [deliverability checker](/tools/deliverability-checker) looks at SPF, DKIM and DMARC. For the full setup, see our [SPF, DKIM and DMARC guide](/guides/spf-dkim-dmarc).
+
+<Tip title="Treat the thresholds as ceilings, not targets">
+A spam rate of 0.29% is technically under 0.3%, but it means something is wrong. Aim to stay well below 0.1%, and investigate any rise before it becomes a problem.
+</Tip>
+
+## What these rules do not cover
+
+The Gmail and Yahoo requirements are about technical standards and recipient experience. They are not a legal framework. You still need to follow the laws that apply to you and your leads: in the US, CAN-SPAM requires honest headers and subject lines, a valid physical postal address and a working opt-out honoured within 10 business days. In the EU and UK, data protection and electronic marketing rules apply, and some countries require prior consent even for business-to-business email.
+
+Other providers have their own rules too. Microsoft announced similar authentication requirements for high-volume senders to its consumer Outlook services in 2025. Meeting the Gmail and Yahoo standard puts you in a strong position for those as well.
+
+<Note title="Not legal advice">
+This post is general information about provider requirements. Check the laws that apply to your business and your leads with a legal advisor.
+</Note>
+
+## How 247Meetings helps
+
+247Meetings is built so that the basics are handled by default. It checks SPF, DKIM, DMARC and your tracking CNAME, adds a List-Unsubscribe header, an unsubscribe link and your postal address to every email, and keeps an organisation-wide suppression list that stops all sends to anyone who opts out. An [auto-brake](/features/incidents-auto-brake) pauses sending if bounce or complaint rates cross your limits. See [compliance and suppression](/features/compliance-suppression) for details. None of this guarantees inbox placement, but it removes the most common reasons for failing these rules.
