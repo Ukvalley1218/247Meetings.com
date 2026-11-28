@@ -3,7 +3,7 @@ import { useHomeText } from '@/content/i18n/home'
 import { whenIntroDone } from '@/lib/intro'
 import { cn } from '@/lib/cn'
 import StaticGlobe from './StaticGlobe'
-import { TONES } from './labels'
+import { useGlobePalette } from './palette'
 
 const SIZE = 400
 const C = SIZE / 2
@@ -36,16 +36,17 @@ const [sweepX2, sweepY2] = polar(-40, RING)
 
 /** The 24-hour bezel around the globe: hour ticks, 00/06/12/18, and the 09:42 send mark. */
 function Bezel() {
+  const P = useGlobePalette()
   return (
     <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 size-full overflow-visible" focusable="false">
       <defs>
         <linearGradient id="gs-sweep" x1={sweepX2} y1={sweepY2} x2={sweepX} y2={sweepY} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#ffb224" stopOpacity="0" />
-          <stop offset="1" stopColor="#ffb224" stopOpacity="0.9" />
+          <stop offset="0" stopColor={P.sweep} stopOpacity="0" />
+          <stop offset="1" stopColor={P.sweep} stopOpacity="0.9" />
         </linearGradient>
       </defs>
-      <circle cx={C} cy={C} r={RING} fill="none" stroke="#2b3570" strokeWidth="1" />
-      <circle cx={C} cy={C} r={RING - 10} fill="none" stroke="#1d2553" strokeWidth="1" strokeDasharray="1 5" />
+      <circle cx={C} cy={C} r={RING} fill="none" stroke={P.ring} strokeWidth="1" />
+      <circle cx={C} cy={C} r={RING - 10} fill="none" stroke={P.ringDot} strokeWidth="1" strokeDasharray="1 5" />
       {TICKS.map((t, i) => (
         <line
           key={i}
@@ -53,7 +54,7 @@ function Bezel() {
           y1={t.y1}
           x2={t.x2}
           y2={t.y2}
-          stroke={t.major ? '#ffd27a' : t.hour ? '#4a5394' : '#262f63'}
+          stroke={t.major ? P.clock : t.hour ? P.tickHour : P.tickMinor}
           strokeWidth={t.major ? 1.4 : 1}
         />
       ))}
@@ -67,13 +68,13 @@ function Bezel() {
           className="font-display tabular-nums"
           fontSize="11"
           fontWeight="600"
-          fill="#9aa3cc"
+          fill={P.hour}
         >
           {h}
         </text>
       ))}
-      <line x1={SEND_A[0]} y1={SEND_A[1]} x2={SEND_B[0]} y2={SEND_B[1]} stroke={TONES.sent} strokeWidth="2" strokeLinecap="round" />
-      <circle cx={SEND_B[0]} cy={SEND_B[1]} r="3" fill={TONES.sent} />
+      <line x1={SEND_A[0]} y1={SEND_A[1]} x2={SEND_B[0]} y2={SEND_B[1]} stroke={P.tones.sent} strokeWidth="2" strokeLinecap="round" />
+      <circle cx={SEND_B[0]} cy={SEND_B[1]} r="3" fill={P.tones.sent} />
       <text
         x={SEND_TXT[0]}
         y={SEND_TXT[1]}
@@ -82,7 +83,7 @@ function Bezel() {
         className="font-display tabular-nums"
         fontSize="11"
         fontWeight="700"
-        fill="#ffd27a"
+        fill={P.clock}
       >
         09:42
       </text>
@@ -95,7 +96,7 @@ function Bezel() {
           strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx={sweepX} cy={sweepY} r="2.5" fill="#eaedff" />
+        <circle cx={sweepX} cy={sweepY} r="2.5" fill={P.marker} />
       </g>
     </svg>
   )
@@ -118,6 +119,7 @@ function hasWebGL() {
  * to the live globe. Decorative: hidden from assistive tech.
  */
 export default function GlobeStage({ className }) {
+  const palette = useGlobePalette()
   const hostRef = useRef(null)
   const overlayRef = useRef(null)
   const [live, setLive] = useState(false)
@@ -143,6 +145,7 @@ export default function GlobeStage({ className }) {
           host: hostRef.current,
           overlay: overlayRef.current,
           text: () => textRef.current,
+          palette,
           onReady: () => !cancelled && setLive(true),
         })
       } catch {
@@ -176,7 +179,7 @@ export default function GlobeStage({ className }) {
       motion.removeEventListener?.('change', onMotion)
       globe?.dispose()
     }
-  }, [])
+  }, [palette])
 
   return (
     <div aria-hidden="true" className={cn('relative aspect-square w-full select-none', className)}>

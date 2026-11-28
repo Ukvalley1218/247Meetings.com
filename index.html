@@ -9,6 +9,14 @@
     <!-- Per-page title, description, canonical and social tags are added by <PageMeta>. -->
     <noscript><style>.reveal,.enter,.enter-pop,.mock-anim>*>*{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}</style></noscript>
     <script>
+      // Theme before first paint: the saved choice, else the system preference (no flash).
+      try {
+        var saved = localStorage.getItem('theme')
+        var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+      } catch (e) {}
+    </script>
+    <script>
       // Home intro plays once per session: hide it on reloads before first paint.
       try {
         if (sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('intro-seen')

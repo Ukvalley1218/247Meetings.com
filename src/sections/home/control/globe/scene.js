@@ -4,7 +4,8 @@
  */
 import { CITIES, HOME, SLOTS, VIEW, arcPoints, landDots, latLonToXYZ, rotate } from './geo'
 import { fill, localSlot } from '@/content/i18n/home'
-import { DOT_CLASS, LABEL_CLASS, TONES } from './labels'
+import { DOT_CLASS, LABEL_CLASS } from './labels'
+import { PALETTES } from './palette'
 
 const DEG = Math.PI / 180
 const SPIN_SPEED = 0.045 // rad/s: one turn in about 2.3 minutes
@@ -18,7 +19,7 @@ const clamp01 = (t) => Math.min(1, Math.max(0, t))
 /** Comet head position along an arc: 0..1 while flying, then past 1 so the tail drains in. */
 const headAt = (age, dur) => (age < dur ? easeInOut(clamp01(age / dur)) : 1 + (age - dur) * 0.7)
 
-export function createGlobe(THREE, { host, overlay, onReady, text }) {
+export function createGlobe(THREE, { host, overlay, onReady, text, palette: P = PALETTES.dark }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   renderer.setClearColor(0x000000, 0)
@@ -47,7 +48,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   const body = new THREE.Mesh(
     new THREE.SphereGeometry(1, 72, 48),
     new THREE.ShaderMaterial({
-      uniforms: { uBase: { value: new THREE.Color('#0a0f2e') }, uRim: { value: new THREE.Color('#ffb224') } },
+      uniforms: { uBase: { value: new THREE.Color(P.body) }, uRim: { value: new THREE.Color(P.rim) } },
       vertexShader: /* glsl */ `
         varying vec3 vN;
         void main() {
@@ -71,7 +72,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   const halo = new THREE.Mesh(
     new THREE.SphereGeometry(1.16, 64, 32),
     new THREE.ShaderMaterial({
-      uniforms: { uColor: { value: new THREE.Color('#f5a524') } },
+      uniforms: { uColor: { value: new THREE.Color(P.halo) } },
       vertexShader: /* glsl */ `
         varying vec3 vN;
         void main() {
@@ -106,7 +107,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   spin.add(
     new THREE.LineSegments(
       gridGeo,
-      new THREE.LineBasicMaterial({ color: '#ffb224', transparent: true, opacity: 0.13, depthWrite: false }),
+      new THREE.LineBasicMaterial({ color: P.grat, transparent: true, opacity: 0.13, depthWrite: false }),
     ),
   )
 
@@ -123,7 +124,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3))
   dotGeo.setAttribute('aGlow', new THREE.BufferAttribute(dotGlow, 1))
   const dotMat = new THREE.ShaderMaterial({
-    uniforms: { uSize: { value: 2 }, uDim: { value: new THREE.Color('#9aa1e6') }, uLit: { value: new THREE.Color('#d9dcff') } },
+    uniforms: { uSize: { value: 2 }, uDim: { value: new THREE.Color(P.landDim) }, uLit: { value: new THREE.Color(P.landLit) } },
     vertexShader: /* glsl */ `
       uniform float uSize; attribute float aGlow; varying float vFacing; varying float vGlow;
       void main() {
@@ -168,13 +169,13 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   const homeN = v3(latLonToXYZ(HOME.lat, HOME.lon))
   const homeRing = new THREE.Mesh(
     ringGeo,
-    new THREE.MeshBasicMaterial({ color: '#eaedff', transparent: true, opacity: 0.7, depthWrite: false, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: P.marker, transparent: true, opacity: 0.7, depthWrite: false, side: THREE.DoubleSide }),
   )
   homeRing.position.copy(homeN).multiplyScalar(1.006)
   orient(homeRing, homeN)
   spin.add(homeRing)
   const homeDot = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: glowTex, color: '#eaedff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    new THREE.SpriteMaterial({ map: glowTex, color: P.marker, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
   )
   homeDot.position.copy(homeN).multiplyScalar(1.008)
   homeDot.scale.setScalar(0.06)
@@ -184,7 +185,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   CITIES.forEach((c, i) => cityPos.set(latLonToXYZ(c.lat, c.lon, 1.006), i * 3))
   const cityGeo = new THREE.BufferGeometry()
   cityGeo.setAttribute('position', new THREE.BufferAttribute(cityPos, 3))
-  const cityMat = new THREE.PointsMaterial({ color: '#c9c6ff', size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.85, depthWrite: false })
+  const cityMat = new THREE.PointsMaterial({ color: P.city, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.85, depthWrite: false })
   spin.add(new THREE.Points(cityGeo, cityMat))
 
   // ---- Arc geometry, one tube per city (reused by every email and reply to it) ----
@@ -260,7 +261,7 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
   const setLabel = (label, tone, copy) => {
     if (label.tone === tone && label.text.textContent === copy) return
     label.tone = tone
-    label.dot.style.backgroundColor = TONES[tone]
+    label.dot.style.backgroundColor = P.tones[tone]
     label.text.textContent = copy
     label.w = 0
   }
@@ -291,12 +292,12 @@ export function createGlobe(THREE, { host, overlay, onReady, text }) {
         reply: roll < 0.5,
         booked: roll < 0.28,
         slot: SLOTS[slot++ % SLOTS.length],
-        sendMat: makeArcMat(TONES.sent, false),
-        replyMat: makeArcMat(TONES.reply, true),
-        sendHead: makeHead(TONES.sent),
-        replyHead: makeHead(TONES.reply),
-        ripple: makeRipple(TONES.sent, route.normal),
-        bookRipple: makeRipple(TONES.booked, route.normal),
+        sendMat: makeArcMat(P.tones.sent, false),
+        replyMat: makeArcMat(P.tones.reply, true),
+        sendHead: makeHead(P.tones.sent),
+        replyHead: makeHead(P.tones.reply),
+        ripple: makeRipple(P.tones.sent, route.normal),
+        bookRipple: makeRipple(P.tones.booked, route.normal),
         label: makeLabel(),
       }
       ev.sendMesh = new THREE.Mesh(route.geo, ev.sendMat)

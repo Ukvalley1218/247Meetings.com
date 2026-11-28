@@ -1,6 +1,7 @@
 import { CITIES, HOME, VIEW, arcPoints, landDots, project, toView } from './geo'
 import { fill, useHomeText } from '@/content/i18n/home'
-import { DOT_CLASS, LABEL_CLASS, TONES } from './labels'
+import { DOT_CLASS, LABEL_CLASS } from './labels'
+import { useGlobePalette } from './palette'
 
 /**
  * Static SVG globe: shown before three.js loads, without JS, under reduced motion and without WebGL.
@@ -87,42 +88,43 @@ const home = (() => {
 })()
 
 export default function StaticGlobe({ className }) {
+  const P = useGlobePalette()
   const { globe: text } = useHomeText()
   return (
     <div className={className}>
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0 size-full" focusable="false">
         <defs>
           <radialGradient id="sg-body" cx="38%" cy="32%" r="75%">
-            <stop offset="0" stopColor="#151c4a" />
-            <stop offset="0.65" stopColor="#0a0f2e" />
-            <stop offset="1" stopColor="#070b22" />
+            <stop offset="0" stopColor={P.stops[0]} />
+            <stop offset="0.65" stopColor={P.stops[1]} />
+            <stop offset="1" stopColor={P.stops[2]} />
           </radialGradient>
         </defs>
         <circle cx={C} cy={C} r={R} fill="url(#sg-body)" />
-        <path d={graticule} fill="none" stroke="#ffb224" strokeOpacity="0.14" strokeWidth="0.6" />
-        <path d={dotBands[0]} stroke="#8a6a2e" strokeOpacity="0.4" strokeWidth="2.2" strokeLinecap="round" />
-        <path d={dotBands[1]} stroke="#c79a45" strokeOpacity="0.6" strokeWidth="2.2" strokeLinecap="round" />
-        <path d={dotBands[2]} stroke="#ffd88a" strokeOpacity="0.85" strokeWidth="2.2" strokeLinecap="round" />
+        <path d={graticule} fill="none" stroke={P.grat} strokeOpacity="0.14" strokeWidth="0.6" />
+        <path d={dotBands[0]} stroke={P.bands[0]} strokeOpacity="0.4" strokeWidth="2.2" strokeLinecap="round" />
+        <path d={dotBands[1]} stroke={P.bands[1]} strokeOpacity="0.6" strokeWidth="2.2" strokeLinecap="round" />
+        <path d={dotBands[2]} stroke={P.bands[2]} strokeOpacity="0.85" strokeWidth="2.2" strokeLinecap="round" />
         {/* Indigo rim: stacked strokes fake a fresnel glow without a gradient */}
-        <g fill="none" stroke="#ffb224">
+        <g fill="none" stroke={P.grat}>
           <circle cx={C} cy={C} r={R - 9} strokeWidth="18" strokeOpacity="0.05" />
           <circle cx={C} cy={C} r={R - 4} strokeWidth="8" strokeOpacity="0.1" />
           <circle cx={C} cy={C} r={R - 1.2} strokeWidth="2.4" strokeOpacity="0.35" />
-          <circle cx={C} cy={C} r={R} stroke="#ffd27a" strokeWidth="1" strokeOpacity="0.8" />
+          <circle cx={C} cy={C} r={R} stroke={P.rimStroke} strokeWidth="1" strokeOpacity="0.8" />
           <circle cx={C} cy={C} r={R + 5} strokeWidth="10" strokeOpacity="0.06" />
         </g>
         {ARCS.map((a) => (
           <g key={a.to}>
-            <path d={a.d} fill="none" stroke={TONES.sent} strokeOpacity="0.85" strokeWidth="1.4" strokeLinecap="round" />
+            <path d={a.d} fill="none" stroke={P.tones.sent} strokeOpacity="0.85" strokeWidth="1.4" strokeLinecap="round" />
             {a.tone !== 'sent' && (
-              <path d={a.d} fill="none" stroke={TONES[a.tone]} strokeWidth="1.6" strokeDasharray="2 7" strokeLinecap="round" />
+              <path d={a.d} fill="none" stroke={P.tones[a.tone]} strokeWidth="1.6" strokeDasharray="2 7" strokeLinecap="round" />
             )}
-            <circle cx={a.x} cy={a.y} r="6" fill={TONES[a.tone]} fillOpacity="0.18" />
-            <circle cx={a.x} cy={a.y} r="2.4" fill={TONES[a.tone]} />
+            <circle cx={a.x} cy={a.y} r="6" fill={P.tones[a.tone]} fillOpacity="0.18" />
+            <circle cx={a.x} cy={a.y} r="2.4" fill={P.tones[a.tone]} />
           </g>
         ))}
-        <circle cx={home.x} cy={home.y} r="7" fill="none" stroke="#eaedff" strokeOpacity="0.6" />
-        <circle cx={home.x} cy={home.y} r="2.6" fill="#eaedff" />
+        <circle cx={home.x} cy={home.y} r="7" fill="none" stroke={P.marker} strokeOpacity="0.6" />
+        <circle cx={home.x} cy={home.y} r="2.6" fill={P.marker} />
       </svg>
       {LABELS.map((l) => (
         <span
@@ -134,7 +136,7 @@ export default function StaticGlobe({ className }) {
             transform: l.side === 'left' ? 'translate(calc(-100% - 10px), -130%)' : 'translate(10px, -130%)',
           }}
         >
-          <span className={DOT_CLASS} style={{ backgroundColor: TONES[l.tone] }} />
+          <span className={DOT_CLASS} style={{ backgroundColor: P.tones[l.tone] }} />
           {fill(text.labels[l.label], { city: l.city, time: '09:42' })}
         </span>
       ))}

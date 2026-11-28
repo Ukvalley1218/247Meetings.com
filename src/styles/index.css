@@ -6,23 +6,24 @@
    ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-  --bg: #f6f7f9;
+  /* Light theme = the same amber "control room" brand as dark, on warm neutrals */
+  --bg: #fbf8f3;
   --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --surface-3: #e9ecf1;
-  --border: #e4e7ec;
-  --border-strong: #d5dae2;
-  --text: #14181f;
-  --muted: #5b6472;
-  --faint: #8a93a3;
-  --accent: #5b53f0;
-  --accent-2: #7a72ff;
-  --accent-soft: #eceafe;
-  --accent-line: #d7d2fb;
-  --on-accent: #ffffff;
-  --ok: #0fb67e;
-  --ok-soft: #ddf6ec;
-  --ok-text: #08724f;
+  --surface-2: #f6f1e8;
+  --surface-3: #efe7d9;
+  --border: #ebe3d4;
+  --border-strong: #dcd2bf;
+  --text: #1c1708;
+  --muted: #6b6253;
+  --faint: #9a917f;
+  --accent: #e8900c;
+  --accent-2: #f5a623;
+  --accent-soft: #fdf0d9;
+  --accent-line: #f5d59a;
+  --on-accent: #1c1305;
+  --ok: #b7791f;
+  --ok-soft: #fbf1df;
+  --ok-text: #7a4e0e;
   --warn: #e0860b;
   --warn-soft: #fbeeda;
   --warn-text: #8a5205;
@@ -592,13 +593,13 @@
 :root {
   --stage-lead: #64748b;
   --stage-email: var(--accent);
-  --stage-reply: #0d9488;
-  --stage-meet: #d97706;
-  --stage-meet-text: #b45309;
-  --sky-1: #e7e8ff;
-  --sky-2: #f3f1ff;
+  --stage-reply: #a8763a;
+  --stage-meet: #e8900c;
+  --stage-meet-text: #9a5f06;
+  --sky-1: #fbe9cc;
+  --sky-2: #fdf6ea;
   --glass-line: rgba(255, 255, 255, 0.75);
-  --shadow-soft: 0 1px 1px rgba(30, 27, 75, 0.04), 0 12px 24px -8px rgba(30, 27, 75, 0.1), 0 40px 80px -24px rgba(59, 51, 160, 0.22);
+  --shadow-soft: 0 1px 1px rgba(60, 40, 10, 0.04), 0 12px 24px -8px rgba(60, 40, 10, 0.1), 0 40px 80px -24px rgba(180, 110, 20, 0.18);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -776,12 +777,15 @@
    24/7 control room (home page). Applied by Layout on "/" so the pre-rendered
    HTML is already dark: re-maps every theme token, whatever the visitor's theme.
    ------------------------------------------------------------------ */
+/* Home typography: wide futuristic display + neutral body (both themes) */
 .control-room {
-  color-scheme: dark;
-  /* Home typography: wide futuristic display + neutral body */
   --font-display: 'Unbounded Variable', 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-family: var(--font-sans);
+}
+/* Control-room palette: dark mode only. Light mode uses the light tokens above. */
+:root[data-theme='dark'] .control-room {
+  color-scheme: dark;
   --bg: #060918;
   --surface: #0c1130;
   --surface-2: #131a40;
@@ -819,11 +823,10 @@
   background-color: var(--bg);
   color: var(--text);
 }
-/* The whole site is the control room: page edges and overscroll match too */
+/* Page edges and overscroll follow the active theme */
 html,
 body {
-  background-color: #060918;
-  color-scheme: dark;
+  background-color: var(--bg);
 }
 
 /* Unbounded is wide: lighter weight and near-normal tracking read better than tight/extrabold */

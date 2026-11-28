@@ -17,8 +17,6 @@ function PageFallback() {
 export default function Layout() {
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
-  // The whole site is the "24/7 control room" theme (dark night-navy + amber); there is no
-  // light/dark switch, so the brand looks the same on every page and nothing flashes.
 
   // Keep the language across pages: the picker saves the choice in localStorage ('lang').
   // When a visitor who chose a language follows an English link (nav, footer, body link),
