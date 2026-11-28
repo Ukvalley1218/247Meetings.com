@@ -7,7 +7,6 @@ import { footerColumns, industries, integrationPages, legal, useCases } from '@/
 import { site } from '@/content/site'
 import { openCookieSettings } from '@/lib/consent'
 import Container from './Container'
-import ThemeToggle from './ThemeToggle'
 import { useI18n } from '@/hooks/useI18n'
 import { useNavText } from '@/content/i18n/nav'
 
@@ -89,7 +88,6 @@ export default function Footer() {
               </ul>
             </nav>
           </div>
-          <ThemeToggle className="self-start md:self-auto" />
         </div>
       </Container>
     </footer>

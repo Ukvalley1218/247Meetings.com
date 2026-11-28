@@ -5,6 +5,22 @@ Newest entries first. Files are relative to `website/`.
 
 ---
 
+## 2026-11-28: Theme toggle moved from footer to header
+
+**Request:** The light/dark toggle is in the footer, which is hard to find. Move it to the navbar or header,
+where it is easier to reach.
+
+**Changes:**
+- `src/components/layout/ThemeToggle.jsx`: new `variant="icon"`, a 40px round sun/moon button. The default
+  labelled pill is still available.
+- `src/components/layout/Header.jsx`: icon toggle placed before the language picker. Visible on every page
+  and at all widths.
+- `src/components/layout/Footer.jsx`: toggle removed from the bottom bar.
+
+**Verification:** Lint passes on `src/components/layout`. Build and visual check: see the next status line.
+
+---
+
 ## 2026-11-28: Globe gets a light palette; dark globe unchanged
 
 **Request:** The globe is a dark sphere with navy and lavender details, which looks wrong on the light

@@ -11,6 +11,7 @@ import DesktopNav from './DesktopNav'
 import MobileNav from './MobileNav'
 import { useI18n } from '@/hooks/useI18n'
 import LanguagePicker from './LanguagePicker'
+import ThemeToggle from './ThemeToggle'
 
 /**
  * Sticky header that shrinks on scroll. Height and bottom margin change by the
@@ -38,6 +39,7 @@ export default function Header() {
         <DesktopNav />
 
         <div className="ml-auto flex items-center gap-2">
+          <ThemeToggle variant="icon" />
           <LanguagePicker />
           <a
             href={site.signInUrl}
